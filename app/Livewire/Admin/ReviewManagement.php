@@ -13,6 +13,7 @@ class ReviewManagement extends Component
         if ($review) {
             $review->approved = true;
             $review->save();
+            $this->dispatch('reviewUpdatedApprove', reviewId: $reviewId); // Correct usage of dispatch
         }
     }
 
@@ -22,6 +23,7 @@ class ReviewManagement extends Component
         if ($review) {
             $review->approved = false;
             $review->save();
+            $this->dispatch('reviewUpdatedDisapprove', reviewId: $reviewId); // Correct usage of dispatch
         }
     }
 
@@ -30,6 +32,7 @@ class ReviewManagement extends Component
         $review = Review::find($reviewId);
         if ($review) {
             $review->delete();
+            $this->dispatch('reviewDeleted', reviewId: $reviewId); // Correct usage of dispatch
         }
     }
 
@@ -38,6 +41,6 @@ class ReviewManagement extends Component
         return view('livewire.admin.review-management', [
             'reviews' => Review::with('user', 'product')->get()
         ])->extends('layouts.admin')
-        ->section('content');
+          ->section('content');
     }
 }

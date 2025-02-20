@@ -23,10 +23,10 @@ class CheckoutController extends Controller
     {
 
         $checkoutShowComponent = new \App\Livewire\Frontend\Checkout\CheckoutShow();
-
+        $orderData = session()->get('order_data');
         return view('frontend.checkout.payment', [
             'order_id' => $order_id,
-            'amount' => $checkoutShowComponent->totalProductAmount() * 100, // Assuming 'total_price' exists in the Order model
+            'amount' => $orderData['totalAmount'] * 100 , // Assuming 'total_price' exists in the Order model
         ]);
     }
 

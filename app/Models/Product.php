@@ -39,6 +39,11 @@ class Product extends Model
         return $this->belongsTo(Category::class, 'category_id','id');
     }
 
+    public function recommendedProducts()
+    {
+        return $this->belongsToMany(Product::class, 'product_recommendations', 'product_id', 'recommended_product_id');
+    }
+
     public function subcategory(){
         return $this->belongsTo(Subcategory::class, 'subcategory_id','id');
     }

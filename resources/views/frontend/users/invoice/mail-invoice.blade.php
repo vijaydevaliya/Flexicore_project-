@@ -145,6 +145,12 @@
                     <td colspan="4" class="total-heading">Total Amount</td>
                     <td class="total-heading">₹{{$totalPrice}}</td>
                 </tr>
+                @if($order->coupon_code)
+                <tr>
+                    <td colspan="4" class="total-heading">{{$appSetting->website_name ?? 'MegaMart'}}'s Discounted Amount</td>
+                    <td class="total-heading">₹{{$order->total_price}}</td>
+                </tr>
+                @endif
             </tbody>
         </table>
 

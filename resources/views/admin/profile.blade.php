@@ -23,26 +23,26 @@
                     </div>
                     <div class="card-body table-responsive">
                         <!-- User Details Table -->
-                        <table class="table table-bordered table-hover">
+                        <table class="table table-bordered table-hover ">
                             <tbody>
                                 <tr>
-                                    <th style="width: 30%;">Username</th>
+                                    <th class="text-white" style="width: 30%;">Username</th>
                                     <td>{{ Auth::user()->name }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Email Address</th>
+                                    <th class="text-white">Email Address</th>
                                     <td>{{ Auth::user()->email }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Phone Number</th>
+                                    <th class="text-white">Phone Number</th>
                                     <td>{{ Auth::user()->userDetail->phone ?? 'N/A' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Zip/Pin Code</th>
+                                    <th class="text-white">Zip/Pin Code</th>
                                     <td>{{ Auth::user()->userDetail->pincode ?? 'N/A' }}</td>
                                 </tr>
                                 <tr>
-                                    <th>Address</th>
+                                    <th class="text-white">Address</th>
                                     <td>{{ Auth::user()->userDetail->address ?? 'N/A' }}</td>
                                 </tr>
                             </tbody>

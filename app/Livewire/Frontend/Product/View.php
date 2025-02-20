@@ -8,13 +8,103 @@ use App\Models\Wishlist;
 use App\Models\Cart ;
 use App\Models\Review;
 use App\Models\Product;
-
+use App\Models\ProductRecommendation;
 
 class View extends Component
 {
 
     public $category,$subcategory,$product,$productColorSelectedQuantity,$quantityCount=1,$productColorId;
     public $reviews,$reviewLimit = 10;
+
+    public function addComboToCart(int $mainProductId, int $recommendedProductId)
+    {
+        if (Auth::check()) {
+            // Fetch the main and recommended product details
+            $mainProduct = Product::find($mainProductId);
+            $recommendedProduct = Product::find($recommendedProductId);
+
+            if (!$mainProduct || !$recommendedProduct) {
+                $this->dispatch('message', [
+                    'text' => 'One or both products do not exist.',
+                    'type' => 'error',
+                    'status' => 401
+                ]);
+                return;
+            }
+
+            // Check if both products exist in stock
+            if ($mainProduct->quantity < 1) {
+                $this->dispatch('message', [
+                    'text' => 'Main product is out of stock.',
+                    'type' => 'error',
+                    'status' => 401
+                ]);
+                return;
+            }
+
+            if ($recommendedProduct->quantity < 1) {
+                $this->dispatch('message', [
+                    'text' => 'Recommended product is out of stock.',
+                    'type' => 'error',
+                    'status' => 401
+                ]);
+                return;
+            }
+
+            // Check if the main product already exists in the cart
+            $mainProductInCart = Cart::where('user_id', auth()->user()->id)
+                ->where('product_id', $mainProductId)
+                ->exists();
+
+            // Check if the recommended product already exists in the cart
+            $recommendedProductInCart = Cart::where('user_id', auth()->user()->id)
+                ->where('product_id', $recommendedProductId)
+                ->exists();
+
+            if ($mainProductInCart && $recommendedProductInCart) {
+                // Both products are already in the cart
+                $this->dispatch('message', [
+                    'text' => 'Both products are already in the cart.',
+                    'type' => 'info',
+                    'status' => 401
+                ]);
+                return;
+            }
+
+            // If one of the products is not in the cart, add them
+            if (!$mainProductInCart) {
+                // Add the main product to the cart
+                Cart::create([
+                    'user_id' => auth()->user()->id,
+                    'product_id' => $mainProductId,
+                    'quantity' => 1, // Default quantity for the combo
+                ]);
+            }
+
+            if (!$recommendedProductInCart) {
+                // Add the recommended product to the cart
+                Cart::create([
+                    'user_id' => auth()->user()->id,
+                    'product_id' => $recommendedProductId,
+                    'quantity' => 1, // Default quantity for the combo
+                ]);
+            }
+
+            $this->dispatch('CartAddedUpdated');
+            $this->dispatch('message', [
+                'text' => 'Combo deal added to cart successfully.',
+                'type' => 'success',
+                'status' => 200
+            ]);
+        } else {
+            $this->dispatch('message', [
+                'text' => 'Please log in to add combo deal to cart.',
+                'type' => 'error',
+                'status' => 401
+            ]);
+        }
+    }
+    
 
     public function addToCart(int $productId)
     {
@@ -271,6 +361,11 @@ class View extends Component
         $brandRelatedProducts = Product::where('brand', $this->product->brand)
         ->where('id', '!=', $this->product->id)->where('status','0')
         ->get();
+
+        $recommendedProducts = ProductRecommendation::where('product_id', $this->product->id)
+        ->with('recommendedProduct')
+        ->get();
+
         return view('livewire.frontend.product.view',[
             'category' => $this->category,
             'product' => $this->product,
@@ -278,8 +373,8 @@ class View extends Component
             'reviews' =>$this->reviews,
             'brandRelatedProducts' => $brandRelatedProducts,
             'subcategoryRelatedProducts' => $subcategoryRelatedProducts,
-            'categoryRelatedProducts' => $categoryRelatedProducts
-
+            'categoryRelatedProducts' => $categoryRelatedProducts,
+            'recommendedProducts' => $recommendedProducts,
 
 
         ]);

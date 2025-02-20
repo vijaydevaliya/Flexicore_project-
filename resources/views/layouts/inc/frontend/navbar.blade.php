@@ -126,6 +126,29 @@
             </div>
         </div>
     </nav>
+
+    @php
+    // Fetch active coupons from the database where the coupon is still valid
+    $coupons = \App\Models\Coupon::where('is_active', true)
+        ->where('valid_until', '>', \Carbon\Carbon::now())
+        ->get();
+    @endphp
+    @if($coupons->isNotEmpty())
+    <div class="mt-2">
+        <marquee direction="left" style="color: {{$theme->text_color}}; background-color: {{$theme->primary_color}}; padding: 5px; font-weight: bold;">
+            @foreach($coupons as $coupon)
+                <span>
+                    <strong>{{ $coupon->code }}</strong> |
+                    <span>{{ $coupon->discount_percentage }}% Off</span> |
+                    <span>Upto ₹{{ $coupon->upto_price }}</span> |
+                    <span>Valid Until: {{ $coupon->valid_until->format('d M Y') }}</span>
+                    &nbsp;&nbsp;|&nbsp;&nbsp;
+                </span>
+            @endforeach
+        </marquee>
+    </div>
+    @endif
+
 </div>
 
 <script>

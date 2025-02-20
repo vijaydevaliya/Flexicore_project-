@@ -13,7 +13,8 @@ use App\Http\Controllers\Admin\SubcategoryController;
 use App\Http\Controllers\Admin\AboutPageController;
 use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\ThemeSettingController;
-
+use App\Http\Controllers\Admin\ProductRecommendationController;
+use App\Http\Controllers\Admin\CouponController;
 
 
 
@@ -178,6 +179,27 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin','verified'])->group(functi
         Route::post('site-settings', 'store');
 
     });
+
+    Route::controller(ProductRecommendationController::class)->group(function(){
+        Route::get('recommendations', 'index');
+        Route::get('recommendationCreate', 'create');
+        Route::post('recommendations', 'store');
+        Route::get('recommendationCreate', 'create');
+        Route::get('recommendationEdit/{id}', 'edit');
+        Route::put('recommendationEdit/{id}', 'update');
+        Route::delete('recommendationDelete/{id}', 'destroy');
+    });
+
+    Route::controller(CouponController::class)->group(function(){
+        Route::get('coupons', 'index');
+        Route::get('couponCreate', 'create');
+        Route::post('coupons', 'store');
+        Route::get('couponEdit/{id}', 'edit');
+        Route::put('couponUpdate/{id}', 'update');
+        Route::delete('couponDelete/{id}', 'destroy');
+        Route::patch('coupons/toggleStatus/{id}', 'toggleStatus');
+    });
+
     Route::controller(LocationController::class)->group(function(){
         Route::get('location', 'index');
         Route::post('location/update', 'update');

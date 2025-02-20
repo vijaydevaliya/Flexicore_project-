@@ -26,11 +26,14 @@
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
     <script src="https://jscolor.com/release/2.4.5/jscolor.js"></script>
-    
+
     <!-- jQuery -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
+	@yield('style')
+    
     @livewireStyles
+
 </head>
 <body>
   <div class="container-scroller">

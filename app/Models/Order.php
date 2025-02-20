@@ -20,7 +20,9 @@ class Order extends Model
         'address',
         'status_message',
         'payment_mode',
-        'payment_id'
+        'payment_id',
+        'coupon_code',
+        'total_price',
         ];
 
         public function orderItems()

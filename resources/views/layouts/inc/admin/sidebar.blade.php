@@ -81,11 +81,52 @@
         </ul>
         </div>
       </li>
+      <li class="nav-item menu-items">
+        <a class="nav-link" data-bs-toggle="collapse" href="#recommendationsDropdown" aria-expanded="false" aria-controls="recommendationsDropdown">
+            <span class="menu-icon">
+                <i class="mdi mdi-heart"></i>
+            </span>
+            <span class="menu-title">Recommendations</span>
+            <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="recommendationsDropdown">
+            <ul class="nav flex-column sub-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/recommendationCreate') }}">Add Recommendation</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/recommendations') }}">Manage Recommendations</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+    <li class="nav-item menu-items">
+        <a class="nav-link" data-bs-toggle="collapse" href="#couponsDropdown" aria-expanded="false" aria-controls="couponsDropdown">
+            <span class="menu-icon">
+                <i class="mdi mdi-tag"></i>
+            </span>
+            <span class="menu-title">Coupons</span>
+            <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="couponsDropdown">
+            <ul class="nav flex-column sub-menu">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/couponCreate') }}">Add Coupon</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/coupons') }}">Manage Coupons</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
+
 
       <li class="nav-item menu-items">
         <a class="nav-link" href="{{ url('admin/brands') }}">
           <span class="menu-icon">
-            <i class="mdi mdi-tag"></i>
+            <i class="mdi mdi-folder"></i>
           </span>
           <span class="menu-title">Brands</span>
           <i class="menu-arrow"></i>

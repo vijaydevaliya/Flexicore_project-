@@ -98,7 +98,7 @@
         <thead>
             <tr>
                 <th colspan="2" class="text-start">
-                    
+
                     <img src="{{ asset('logo/logo1.png') }}" alt="Logo" class="logo">
                 </th>
                 <th colspan="2" class="text-end company-data">
@@ -181,6 +181,12 @@
                 <td colspan="4" class="total-heading">Total Amount</td>
                 <td class="total-heading">₹{{$totalPrice}}</td>
             </tr>
+            @if($order->coupon_code)
+            <tr>
+                <td colspan="4" class="total-heading">{{$appSetting->website_name ?? 'MegaMart'}}'s Discounted Amount</td>
+                <td class="total-heading">₹{{$order->total_price}}</td>
+            </tr>
+            @endif
         </tbody>
     </table>
 

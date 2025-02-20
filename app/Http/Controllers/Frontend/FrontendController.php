@@ -99,63 +99,63 @@ class FrontendController extends Controller
         return view('frontend.pages.featured-products',compact('featuredProducts'));
     }
 
-    public function searchProducts(Request $request)
-    {
-        $categories = Category::all();
-        $subcategories = Subcategory::all();
-        $brands = Brand::all();
-        $query = Product::query();
+        public function searchProducts(Request $request)
+        {
+            $categories = Category::all();
+            $subcategories = Subcategory::all();
+            $brands = Brand::all();
+            $query = Product::query();
 
-        if ($request->filled('search')) {
-            $searchQuery = $request->search;
+            if ($request->filled('search')) {
+                $searchQuery = $request->search;
 
-            // Search categories
-            foreach ($categories as $category) {
-                if (stripos($searchQuery, $category->name) !== false) {
-                    $query->where('category_id', $category->id);
+                // Search categories
+                foreach ($categories as $category) {
+                    if (stripos($searchQuery, $category->name) !== false) {
+                        $query->where('category_id', $category->id);
+                    }
                 }
-            }
-            foreach ($subcategories as $subcategory) {
-                if (stripos($searchQuery, $subcategory->name) !== false) {
-                    $query->where('subcategory_id', $subcategory->id);
+                foreach ($subcategories as $subcategory) {
+                    if (stripos($searchQuery, $subcategory->name) !== false) {
+                        $query->where('subcategory_id', $subcategory->id);
+                    }
                 }
-            }
 
-            // Search brands
-            foreach ($brands as $brand) {
-                if (stripos($searchQuery, $brand->name) !== false) {
-                    $query->where('brand', 'LIKE', '%' . $brand->name . '%');
+                // Search brands
+                foreach ($brands as $brand) {
+                    if (stripos($searchQuery, $brand->name) !== false) {
+                        $query->where('brand', 'LIKE', '%' . $brand->name . '%');
+                    }
                 }
-            }
 
-            // Price range search (under, above, exact match)
-            if (stripos($searchQuery, 'under') !== false) {
-                preg_match('/under\s+(\d+)/i', $searchQuery, $matches);
-                if (isset($matches[1])) {
-                    $query->where('selling_price', '<=', (int)$matches[1]);
+                // Price range search (under, above, exact match)
+                if (stripos($searchQuery, 'under') !== false) {
+                    preg_match('/under\s+(\d+)/i', $searchQuery, $matches);
+                    if (isset($matches[1])) {
+                        $query->where('selling_price', '<=', (int)$matches[1]);
+                    }
+                } elseif (stripos($searchQuery, 'above') !== false) {
+                    preg_match('/above\s+(\d+)/i', $searchQuery, $matches);
+                    if (isset($matches[1])) {
+                        $query->where('selling_price', '>=', (int)$matches[1]);
+                    }
+                } else {
+                    preg_match('/\b(\d+)\b/', $searchQuery, $matches);
+                    if (isset($matches[1])) {
+                        $query->where('selling_price', (int)$matches[1]);
+                    }
                 }
-            } elseif (stripos($searchQuery, 'above') !== false) {
-                preg_match('/above\s+(\d+)/i', $searchQuery, $matches);
-                if (isset($matches[1])) {
-                    $query->where('selling_price', '>=', (int)$matches[1]);
-                }
+
+                // Search in product name
+                $query->orWhere('name', 'LIKE', '%' . $searchQuery . '%');
             } else {
-                preg_match('/\b(\d+)\b/', $searchQuery, $matches);
-                if (isset($matches[1])) {
-                    $query->where('selling_price', (int)$matches[1]);
-                }
+                return redirect('/');
             }
 
-            // Search in product name
-            $query->orWhere('name', 'LIKE', '%' . $searchQuery . '%');
-        } else {
-            return redirect('/');
+            $searchProducts = $query->latest()->paginate(10);
+
+            return view('frontend.pages.search', compact('searchProducts', 'categories', 'brands'));
         }
-
-        $searchProducts = $query->latest()->paginate(10);
-
-        return view('frontend.pages.search', compact('searchProducts', 'categories', 'brands'));
-    }
 
 
 

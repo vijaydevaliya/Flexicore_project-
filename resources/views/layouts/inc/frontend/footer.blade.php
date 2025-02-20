@@ -10,7 +10,7 @@
                             At MegaMart, we’re a trusted e-commerce platform, providing a wide range of high-quality products. Our mission is to make online shopping seamless, enjoyable, and accessible for all.
                         </p>
                     </div>
-                    <div class="col-md-3">
+                    <div class="col-md-2">
                         <h4 class="footer-heading">Quick Links</h4>
                         <div class="footer-underline mb-3" ></div>
                         <div class="mb-2"><a href="{{ url('/') }}" class="text-white">Home</a></div>
@@ -40,7 +40,7 @@
                         <div class="mb-2"><a href="{{ url('/collection/' . $category->slug) }}" class="text-white">{{ $category->name }}</a></div>
                         @endforeach
                     </div>
-                    <div class="col-md-2">
+                    <div class="col-md-3">
                         <h4 class="footer-heading">Reach Us</h4>
                         <div class="footer-underline mb-3"></div>
                         <div class="mb-2">
@@ -69,6 +69,7 @@
                                 {{ $appSetting->email2 ?? 'mchavda433@rku.ac.in' }}
                             </a>
                         </div>
+                        
                     </div>
                 </div>
             </div>

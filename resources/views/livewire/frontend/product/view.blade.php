@@ -34,9 +34,9 @@
                         <h4 class="product-name">{{ $product->name }}</h4>
                         <div class="d-flex align-items-center">
                             @php
-                                $averageRating = $reviews->count() > 0 ? round($reviews->avg('rating'), 1) : 0;
-                                $fullStars = floor($averageRating);
-                                $halfStar = ($averageRating - $fullStars) >= 0.5 ? true : false;
+                                $averageProductRating = $reviews->count() > 0 ? round($reviews->avg('rating'), 1) : 0;
+                                $fullStars = floor($averageProductRating);
+                                $halfStar = ($averageProductRating - $fullStars) >= 0.5 ? true : false;
                             @endphp
 
                             <span class="me-2 rating-stars">
@@ -136,13 +136,154 @@
                 </div>
             </div>
 
+            @if($recommendedProducts->count() > 0)
+            <div class="row mt-5" wire:ignore>
+                <div class="col-md-12">
+                    <h4>Combo Deals</h4>
+                    <div class="underline mb-4"></div>
+                </div>
+
+                <div class="col-md-12">
+                    <div class="owl-carousel owl-theme combo-carousel">
+                        @foreach($recommendedProducts as $productItem)
+                            <div class="item">
+                                <div class="combo-deal-card p-4 border rounded shadow-sm">
+                                    <div class="row align-items-center">
+                                        <!-- Current Product -->
+                                        <div class="col-md-5">
+                                            <div class="product-card text-center">
+                                                <div class="product-card-img position-relative">
+                                                    <label class="stock bg-danger position-absolute top-0 start-0 m-2">Current</label>
+                                                    @if ($productItem->product->productImages->count() > 0)
+                                                        <a href="{{ url('/collection/'.$productItem->product->category->slug.'/'.$productItem->product->subcategory->slug.'/'.$productItem->product->slug) }}">
+                                                            <img src="{{ asset($productItem->product->productImages[0]->image) }}" alt="{{ $productItem->product->name }}" class="img-fluid">
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                                <div class="product-card-body mt-3">
+                                                    <p class="product-brand">{{ $productItem->product->brand }}</p>
+                                                    <h5 class="product-name" >
+                                                        <a href="{{ url('/collection/'.$productItem->product->category->slug.'/'.$productItem->product->subcategory->slug.'/'.$productItem->product->slug) }}" class="text-decoration-none">
+                                                            {{ $productItem->product->name }}
+                                                        </a>
+                                                    </h5>
+                                                    <div class="rating mb-2">
+                                                        @php
+                                                            $approvedReviews = $productItem->product->reviews->where('approved', true);
+                                                            $averageRating = $approvedReviews->count() > 0 ? round($approvedReviews->avg('rating'), 1) : 0;
+                                                            $fullStars = floor($averageRating);
+                                                            $halfStar = ($averageRating - $fullStars) >= 0.5;
+                                                        @endphp
+                                                        <span class="fs-6 text-warning">
+                                                            @for($i = 1; $i <= 5; $i++)
+                                                                @if ($i <= $fullStars)
+                                                                    <i class="fa fa-star"></i>
+                                                                @elseif($halfStar && $i == $fullStars + 1)
+                                                                    <i class="fa fa-star-half-alt"></i>
+                                                                @else
+                                                                    <i class="fa fa-star text-muted"></i>
+                                                                @endif
+                                                            @endfor
+                                                        </span>
+                                                        <span class="ms-2 review-text">({{ $approvedReviews->count() }} Reviews)</span>
+                                                    </div>
+                                                    <div class="price">
+                                                        <span class="selling-price fw-bold">₹{{ $productItem->product->selling_price }}</span>
+                                                        <span class="original-price ms-2">₹{{ $productItem->product->original_price }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Plus Symbol -->
+                                        <div class="col-md-2 text-center">
+                                            <span class="fs-4 fw-bold">+</span>
+                                        </div>
+
+                                        <!-- Recommended Product -->
+                                        <div class="col-md-5">
+                                            <div class="product-card text-center">
+                                                <div class="product-card-img position-relative">
+                                                    <label class="stock bg-danger position-absolute top-0 start-0 m-2">Recommended</label>
+                                                    @if ($productItem->recommendedProduct->productImages->count() > 0)
+                                                        <a href="{{ url('/collection/'.$productItem->recommendedProduct->category->slug.'/'.$productItem->recommendedProduct->subcategory->slug.'/'.$productItem->recommendedProduct->slug) }}">
+                                                            <img src="{{ asset($productItem->recommendedProduct->productImages[0]->image) }}" alt="{{ $productItem->recommendedProduct->name }}" class="img-fluid">
+                                                        </a>
+                                                    @endif
+                                                </div>
+                                                <div class="product-card-body mt-3">
+                                                    <p class="product-brand">{{ $productItem->recommendedProduct->brand }}</p>
+                                                    <h5 class="product-name">
+                                                        <a href="{{ url('/collection/'.$productItem->recommendedProduct->category->slug.'/'.$productItem->recommendedProduct->subcategory->slug.'/'.$productItem->recommendedProduct->slug) }}" >
+                                                            {{ $productItem->recommendedProduct->name }}
+                                                        </a>
+                                                    </h5>
+                                                    <div class="rating mb-2">
+                                                        @php
+                                                            $approvedReviews = $productItem->recommendedProduct->reviews->where('approved', true);
+                                                            $averageRating = $approvedReviews->count() > 0 ? round($approvedReviews->avg('rating'), 1) : 0;
+                                                            $fullStars = floor($averageRating);
+                                                            $halfStar = ($averageRating - $fullStars) >= 0.5;
+                                                        @endphp
+                                                        <span class="fs-6 text-warning">
+                                                            @for($i = 1; $i <= 5; $i++)
+                                                                @if ($i <= $fullStars)
+                                                                    <i class="fa fa-star"></i>
+                                                                @elseif($halfStar && $i == $fullStars + 1)
+                                                                    <i class="fa fa-star-half-alt"></i>
+                                                                @else
+                                                                    <i class="fa fa-star text-muted"></i>
+                                                                @endif
+                                                            @endfor
+                                                        </span>
+                                                        <span class="ms-2 review-text">({{ $approvedReviews->count() }} Reviews)</span>
+                                                    </div>
+                                                    <div class="price">
+                                                        <span class="selling-price fw-bold">₹{{ $productItem->recommendedProduct->selling_price }}</span>
+                                                        <span class="original-price ms-2">₹{{ $productItem->recommendedProduct->original_price }}</span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Total Price and Add to Cart Button -->
+                                    <div class="row mt-4">
+                                        <div class="col-md-12 text-center">
+                                            <div class="total-price mb-3">
+                                                <span class="fw-bold">Total Selling Price: ₹{{ $productItem->product->selling_price + $productItem->recommendedProduct->selling_price }}</span>
+                                                <span class="text-muted text-decoration-line-through ms-3">Total Original Price: ₹{{ $productItem->product->original_price + $productItem->recommendedProduct->original_price }}</span>
+                                            </div>
+                                            <form wire:submit.prevent="addComboToCart({{ $productItem->product->id }}, {{ $productItem->recommendedProduct->id }})" method="POST">
+                                                @csrf
+                                                <button type="submit" class="btn btn-primary w-50">Add Combo to Cart</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            </div>
+            @else
+                {{-- <div class="row mt-5">
+                    <div class="col-md-12">
+                        <div class="p-2 text-center">
+                            <h4>No Combo Deals Available</h4>
+                        </div>
+                    </div>
+                </div> --}}
+            @endif
+
+
             {{-- Review Section --}}
-            <div class="row mt-4">
+            <div class="row mt-4" wire:ignore>
                 <div class="col-md-12">
                     <div class="card shadow-sm border-0">
                         <div class="card-header d-flex justify-content-between align-items-center" style="background-color:{{$theme->background_color}}; color:{{$theme->text_color}};">
                             <h4 class="mb-0">Customer Reviews</h4>
-                            <span class="fs-5">⭐ {{ number_format($averageRating, 1) }} / 5</span>
+                            <span class="fs-5">⭐ {{ number_format($averageProductRating, 1) }} / 5</span>
                         </div>
                         <div class="card-body bg-light p-4">
                             @if ($reviews->count() > 0)
@@ -173,10 +314,10 @@
                 </div>
             </div>
 
+
+
             {{-- Related Products Section --}}
-            <div class="row">
-
-
+            <div class="row" wire:ignore>
                 @if($categoryRelatedProducts && count($categoryRelatedProducts) > 0)
                 <div class="col-md-12 mt-5">
                     <h4>{{$product->category->name}} Related Products</h4>
@@ -213,11 +354,11 @@
                         </div>
                     </div>
                 @else
-                    <div class="col-md-12">
+                    {{-- <div class="col-md-12">
                         <div class="p-2">
                             <h4>No Products Available</h4>
                         </div>
-                    </div>
+                    </div> --}}
                 @endif
 
                 {{-- Repeat for Subcategory Related Products --}}
@@ -353,6 +494,26 @@
                 0: { items: 1 },
                 600: { items: 3 },
                 1000: { items: 4 }
+            }
+        });
+        $(".combo-carousel").owlCarousel({
+            items: 1,               // Number of items to display
+            // loop: true,             // Loop the items
+            margin: 10,             // Space between items
+            autoplay: true,         // Auto scroll
+            autoplayTimeout: 5000,  // Time between auto scrolls
+            nav: true,              // Show next/prev arrows
+            dots: true,             // Show dots for navigation
+            responsive: {
+            0: {
+                items: 1            // Show 1 item on mobile
+            },
+            768: {
+                items: 1        // Show 2 items on tablet
+            },
+            1024: {
+                items: 2            // Show 3 items on desktop
+            }
             }
         });
     });

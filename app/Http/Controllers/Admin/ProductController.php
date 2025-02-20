@@ -22,10 +22,9 @@ class ProductController extends Controller
         $products = Product::all();
         return view("admin.products.index",compact('products'));
     }
+    
     public function create(){
-
         $categories = Category::all();
-        // $brands = Brand::all();
         $colors = Color::where('status','0')->get();
         return view("admin.products.create",compact('categories','colors'));
     }
