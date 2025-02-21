@@ -129,11 +129,14 @@
                             <div class="input-group">
                                 <select name="order_status" class="form-select text-white" id="">
                                     <option value="">Select All Status</option>
-                                    <option value="in progress" {{ request('status') == "in progress" ? 'selected' : '' }}>In Progress</option>
-                                    <option value="completed" {{ request('status') == "completed" ? 'selected' : '' }}>Completed</option>
-                                    <option value="pending" {{ request('status') == "pending" ? 'selected' : '' }}>Pending</option>
-                                    <option value="cancelled" {{ request('status') == "cancelled" ? 'selected' : '' }}>Cancelled</option>
-                                    <option value="out-for-delivery" {{ request('status') == "out-for-delivery" ? 'selected' : '' }}>Out for delivery</option>
+                                    <option value="Order Placed" {{ request('status') == "Order Placed" ? 'selected' : '' }}>Order Placed</option>
+                                    <option value="Order Confirmed" {{ request('status') == "Order Confirmed" ? 'selected' : '' }}>Order Confirmed</option>
+                                    <option value="Packed" {{ request('status') == "Packed" ? 'selected' : '' }}>Packed</option>
+                                    <option value="Shipped" {{ request('status') == "Shipped" ? 'selected' : '' }}>Shipped</option>
+                                    <option value="Out for Delivery" {{ request('status') == "Out for Delivery" ? 'selected' : '' }}>Out for Delivery</option>
+                                    <option value="Delivered" {{ request('status') == "Delivered" ? 'selected' : '' }}>Delivered</option>
+                                    <option value="Cancelled" {{ request('status') == "Cancelled" ? 'selected' : '' }}>Cancelled</option>
+
                                 </select>
                                 <button type="submit" class="btn btn-primary text-white">Update</button>
                             </div>

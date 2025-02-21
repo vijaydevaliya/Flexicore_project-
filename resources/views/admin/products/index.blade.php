@@ -19,7 +19,7 @@
                 </h3>
             </div>
             <div class="card-body table-responsive">
-                <table class="table table-bordered table-hover">
+                <table id="Table" class="table table-bordered table-hover">
                     <thead>
                         <tr>
                             <th>ID</th>

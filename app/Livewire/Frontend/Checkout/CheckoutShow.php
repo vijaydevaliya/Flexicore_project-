@@ -5,7 +5,7 @@ namespace App\Livewire\Frontend\Checkout;
 use Livewire\Component;
 use App\Models\Cart;
 use App\Models\Order;
-use App\Models\OrderItem;
+use App\Models\Orderitem;
 use App\Models\Coupon;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Mail;
@@ -149,7 +149,7 @@ class CheckoutShow extends Component
             'phone' => $this->phone,
             'pincode' => $this->pincode,
             'address' => $this->address,
-            'status_message' => 'In Progress',
+            'status_message' => 'Order Placed',
             'payment_mode' => $this->payment_mode,
             'payment_id' => $this->payment_id,
             'coupon_code' => $this->couponCode,

@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use App\Models\ProductImage;
 use App\Models\Category;
 use App\Models\Subcategory;
-use App\Models\productColor;
+use App\Models\ProductColor;
 
 class Product extends Model
 {
