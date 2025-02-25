@@ -58,7 +58,7 @@ class CheckoutController extends Controller
         $checkoutShowComponent->pincode = $orderData['pincode'];
         $checkoutShowComponent->address = $orderData['address'];
         $checkoutShowComponent->carts = Cart::where('user_id',auth()->user()->id)->get();
-
+        $checkoutShowComponent->discountedPrice = $orderData['totalAmount'];
             $order = $checkoutShowComponent->placeOrder();
 
             Cart::where('user_id', auth()->user()->id)->delete();

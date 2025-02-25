@@ -20,33 +20,48 @@ use Illuminate\Support\Facades\Hash;
 
 class DashboardController extends Controller
 {
-    public function index(){
+    public function index() {
+        
         $totalProducts = Product::count();
         $totalCategories = Category::count();
         $totalSubcategories = Subcategory::count();
-
         $totalBrands = Brand::count();
-
-
         $totalAllUsers = User::count();
-        $totalUser = User::where('role_as','0')->count();
-        $totalAdmin = User::where('role_as','1')->count();
-
-        $todayDate = Carbon::now()->format('d-m-Y');
-        $thisMonth = Carbon::now()->format('m');
-        $thisYear = Carbon::now()->format('Y');
+        $totalUser = User::where('role_as', '0')->count();
+        $totalAdmin = User::where('role_as', '1')->count();
         $totalReviews = Review::count();
         $totalContacts = Contact::count();
 
-        $totalOrder = Order::count();
-        $todayOrder = Order::whereDate('created_at', $todayDate)->count();
-        $thisMonthOrder = Order::whereMonth('created_at', $thisMonth)->count();
-        $thisYearOrder = Order::whereYear('created_at', $thisYear)->count();
+        // Sales data
+        $todayDate = Carbon::now()->format('d-m-Y');
+        $thisMonth = Carbon::now()->format('m');
+        $thisYear = Carbon::now()->format('Y');
 
-        return view('admin.dashboard', compact('totalProducts','totalCategories','totalSubcategories','totalBrands','totalAllUsers','totalReviews','totalContacts',
-                                                            'totalUser','totalAdmin','totalOrder','todayOrder','thisMonthOrder','thisYearOrder'));
+        // Total sales (total price) for different periods
+        $totalSales = Order::sum('total_price');
+        $todaySales = Order::whereDate('created_at', $todayDate)->sum('total_price');
+        $thisMonthSales = Order::whereMonth('created_at', $thisMonth)->sum('total_price');
+        $thisYearSales = Order::whereYear('created_at', $thisYear)->sum('total_price');
 
+        // Sales data for charting by year and month
+        $salesByYear = Order::selectRaw('YEAR(created_at) as year, SUM(total_price) as total_sales')
+                            ->groupBy('year')
+                            ->orderBy('year')
+                            ->get();
+
+        $salesByMonth = Order::selectRaw('MONTH(created_at) as month, SUM(total_price) as total_sales')
+                             ->whereYear('created_at', $thisYear)
+                             ->groupBy('month')
+                             ->orderBy('month')
+                             ->get();
+
+        return view('admin.dashboard', compact(
+            'totalProducts', 'totalCategories', 'totalSubcategories', 'totalBrands', 'totalAllUsers',
+            'totalReviews', 'totalContacts', 'totalUser', 'totalAdmin', 'totalSales', 'todaySales',
+            'thisMonthSales', 'thisYearSales', 'salesByYear', 'salesByMonth'
+        ));
     }
+
 
     public function profileShow(){
         return view('admin.profile');

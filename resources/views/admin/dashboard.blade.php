@@ -12,41 +12,44 @@
                 <hr>
             </div>
 
+            <!-- Sales Data Cards -->
             <div class="row">
                 <div class="col-md-3">
                     <div class="card card-body bg-info text-white mb-3">
-                        <label>Total Orders</label>
-                        <h1>{{ $totalOrder }}</h1>
+                        <label>Total Sales</label>
+                        <h1>₹{{ number_format($totalSales, 2) }}</h1>
                         <a href="{{ url('admin/orders') }}" class="text-white">View</a>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card card-body bg-success text-white mb-3">
-                        <label>Today Orders</label>
-                        <h1>{{ $todayOrder }}</h1>
+                        <label>Today’s Sales</label>
+                        <h1>₹{{ number_format($todaySales, 2) }} </h1>
                         <a href="{{ url('admin/orders') }}" class="text-white">View</a>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card card-body bg-primary text-white mb-3">
-                        <label>This Month Orders</label>
-                        <h1>{{ $thisMonthOrder }}</h1>
+                        <label>This Month’s Sales</label>
+                        <h1>₹{{ number_format($thisMonthSales, 2) }}</h1>
                         <a href="{{ url('admin/orders') }}" class="text-white">View</a>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="card card-body bg-danger text-white mb-3">
-                        <label>Year Orders</label>
-                        <h1>{{ $thisYearOrder }}</h1>
+                        <label>This Year’s Sales</label>
+                        <h1>₹{{ number_format($thisYearSales, 2) }}</h1>
                         <a href="{{ url('admin/orders') }}" class="text-white">View</a>
                     </div>
                 </div>
             </div>
 
             <hr>
+
+            <!-- Additional Cards (Products, Categories, etc.) -->
             <div class="row">
                 <div class="col-md-3">
-                    <div class="card card-body bg-primary text-white mb-3">
+                    <div class="card card-body bg-info text-white mb-3">
                         <label>Total Products</label>
                         <h1>{{ $totalProducts }}</h1>
                         <a href="{{ url('admin/products/show') }}" class="text-white">View</a>
@@ -74,7 +77,9 @@
                     </div>
                 </div>
             </div>
+
             <hr>
+            <!-- Additional Info (Reviews, Users, etc.) -->
             <div class="row">
                 <div class="col-md-3">
                     <div class="card card-body bg-danger text-white mb-3">
@@ -91,7 +96,10 @@
                     </div>
                 </div>
             </div>
+
             <hr>
+
+            <!-- Users Data -->
             <div class="row">
                 <div class="col-md-3">
                     <div class="card card-body bg-info text-white mb-3">
@@ -115,6 +123,69 @@
                     </div>
                 </div>
             </div>
+
+            <hr>
+
+            <!-- Sales by Year and Month Charts -->
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-body bg-light mb-3">
+                        <h4>Sales by Year</h4>
+                        <canvas id="salesByYearChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="card card-body bg-light mb-3">
+                        <h4>Sales by Month (This Year)</h4>
+                        <canvas id="salesByMonthChart"></canvas>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
+
+    <!-- Include Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Sales by Year Chart
+        const salesByYearData = {!! json_encode($salesByYear) !!};
+        const years = salesByYearData.map(item => item.year);
+        const salesByYear = salesByYearData.map(item => item.total_sales);
+
+        new Chart(document.getElementById('salesByYearChart'), {
+            type: 'line',
+            data: {
+                labels: years,
+                datasets: [{
+                    label: 'Sales by Year',
+                    data: salesByYear,
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    fill: false,
+                }]
+            }
+        });
+
+        // Sales by Month Chart (This Year)
+        const salesByMonthData = {!! json_encode($salesByMonth) !!};
+        const months = salesByMonthData.map(item => item.month);
+        const salesByMonth = salesByMonthData.map(item => item.total_sales);
+
+        new Chart(document.getElementById('salesByMonthChart'), {
+            type: 'bar',
+            data: {
+                labels: months.map(month => new Date(0, month - 1).toLocaleString('en', { month: 'short' })),
+                datasets: [{
+                    label: 'Sales by Month',
+                    data: salesByMonth,
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    borderColor: 'rgba(54, 162, 235, 1)',
+                    borderWidth: 1
+                }]
+            }
+        });
+    </script>
 @endsection
