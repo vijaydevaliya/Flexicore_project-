@@ -146,12 +146,9 @@
             </div>
         </div>
     </div>
-
-    <!-- Include Chart.js -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
     <script>
-        // Sales by Year Chart
         const salesByYearData = {!! json_encode($salesByYear) !!};
         const years = salesByYearData.map(item => item.year);
         const salesByYear = salesByYearData.map(item => item.total_sales);

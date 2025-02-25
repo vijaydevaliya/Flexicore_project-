@@ -282,6 +282,66 @@
 
 @section('script')
 <script>
+    // GSAP Animation for Mouse Hover Effect on Product Cards
+    gsap.from(".product-card", {
+        opacity: 0,
+        scale: 0.8,
+        duration: 0.5,
+        stagger: 0.3,
+        ease: "power2.out",
+        scrollTrigger: {
+            trigger: ".product-card",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animate carousel captions on entry
+    gsap.from(".carousel-caption", {
+        opacity: 0,
+        y: 50,
+        duration: 1,
+        ease: "power4.out",
+        scrollTrigger: {
+            trigger: ".carousel-caption",
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animating Button Hover Effect
+    gsap.utils.toArray('.btn').forEach(button => {
+        button.addEventListener('mouseenter', () => {
+            gsap.to(button, { scale: 1.1, duration: 0.3, ease: "power1.out" });
+        });
+        button.addEventListener('mouseleave', () => {
+            gsap.to(button, { scale: 1, duration: 0.3, ease: "power1.out" });
+        });
+    });
+
+    // Scroll-based animation for product cards
+    gsap.from(".product-card-img img", {
+        opacity: 0,
+        y: 100,
+        duration: 0.8,
+        stagger: 0.3,
+        ease: "power4.out",
+        scrollTrigger: {
+            trigger: ".product-card-img img",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // ScrollTrigger for smooth fade-in of the new arrivals and trending sections
+    ScrollTrigger.create({
+        trigger: ".py-5.bg-light, .py-5.bg-white",
+        start: "top bottom",
+        end: "bottom top",
+        toggleClass: { className: "fade-in", targets: ".py-5.bg-light, .py-5.bg-white" }
+    });
+</script>
+<script>
     $(document).ready(function(){
         $('.four-carousel').owlCarousel({
             loop: true,

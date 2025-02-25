@@ -120,5 +120,79 @@
     z-index: 1000;
 }
 </style>
+
 @endsection
+
+@push('scripts')
+<script>
+    // Animate the filter sidebar
+    gsap.from(".filter-sidebar", {
+        x: -200,
+        opacity: 0,
+        duration: 0.8,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: ".filter-sidebar",
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animate product name fade-in
+    gsap.from(".product-name", {
+        y: 50,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: ".product-name",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animate 'Add to Cart' button
+    gsap.from(".product-card-body button", {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.2,
+        ease: "power3.out",
+        scrollTrigger: {
+            trigger: ".product-card-body button",
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animate product images
+    gsap.from(".product-card-img img", {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.7,
+        ease: "power4.out",
+        scrollTrigger: {
+            trigger: ".product-card-img img",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+    // Animate product card entries
+    gsap.from(".product-card", {
+        scale: 0.9,
+        opacity: 0,
+        duration: 0.5,
+        stagger: 0.3,
+        ease: "bounce.out",
+        scrollTrigger: {
+            trigger: ".product-card",
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+
+</script>
+@endpush
 

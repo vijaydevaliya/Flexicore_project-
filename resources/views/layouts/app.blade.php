@@ -161,7 +161,9 @@
         }
     </style>
 	@yield('style')
-
+    {{-- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"> --}}
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.10.4/ScrollTrigger.min.js"></script>
     @livewireStyles
 </head>
 <body>
@@ -215,7 +217,7 @@
 
 	<script src="{{asset('build/assets/exzoom/jquery.exzoom.js')}}"></script>
 
-
+    
 	@yield('script')
 
 	@livewireScripts
