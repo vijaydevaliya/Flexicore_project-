@@ -217,7 +217,7 @@
 
 	<script src="{{asset('build/assets/exzoom/jquery.exzoom.js')}}"></script>
 
-    
+
 	@yield('script')
 
 	@livewireScripts

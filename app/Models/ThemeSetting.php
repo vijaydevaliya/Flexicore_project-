@@ -16,6 +16,7 @@ class ThemeSetting extends Model
             'secondary_color',
             'background_color',
             'button_color',
-            'text_color'
+            'text_color',
+            'font_style'
     ];
 }

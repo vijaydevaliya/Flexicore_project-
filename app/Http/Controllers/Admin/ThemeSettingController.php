@@ -18,6 +18,7 @@ class ThemeSettingController extends Controller
                 'background_color' => '#ffffff',
                 'button_color' => '#3498db',
                 'text_color' => '#000000',
+                'font_style' => 'Roboto'
             ]);
         }
         return view('admin.theme.theme-settings', compact('theme'));
@@ -31,6 +32,7 @@ class ThemeSettingController extends Controller
             'background_color' => 'required|string',
             'button_color' => 'required|string',
             'text_color' => 'required|string',
+            'font_style' => 'required|string'
         ]);
 
         $theme = ThemeSetting::first();
@@ -39,6 +41,7 @@ class ThemeSettingController extends Controller
         $theme->background_color = $request->background_color;
         $theme->button_color = $request->button_color;
         $theme->text_color = $request->text_color;
+        $theme->font_style = $request->font_style;
         $theme->save();
 
         return redirect()->back()->with('success', 'Theme updated successfully!');

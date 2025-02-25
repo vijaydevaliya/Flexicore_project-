@@ -1,4 +1,12 @@
+@if ($theme->font_style)
+    <link href="https://fonts.googleapis.com/css2?family={{ urlencode($theme->font_style) }}&display=swap" rel="stylesheet">
+@endif
 <style>
+    
+    *{
+        font-family: "{{ $theme->font_style }}", serif;
+    }
+
     :root {
         --primary-color: {{ $theme->primary_color }};
         --secondary-color: {{ $theme->secondary_color }};
