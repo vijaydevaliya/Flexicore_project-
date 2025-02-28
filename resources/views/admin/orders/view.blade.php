@@ -7,8 +7,6 @@
 
 <div class="row">
     <div class="col-md-12">
-
-
         @if (session('message'))
             <div class="alert alert-success mb-3">{{session('message')}}</div>
         @endif
@@ -120,6 +118,13 @@
                 <h4>Order Process (Order Status Updates)</h4>
                 <hr>
                 <div class="row">
+                    @if ($order->status_message == 'Cancelled')
+                        <div class="col-md-7">
+                            <br>
+                            <span class="form-control text-danger text-center">Cancelled</span>
+                        </div>
+                    @else
+
                     <div class="col-md-5">
                         <form action="{{url('admin/orders/'.$order->id)}}" method="POST">
                             @csrf
@@ -142,6 +147,9 @@
                             </div>
                         </form>
                     </div>
+
+                    @endif
+
 
                     <div class="col-md-7">
                         <br>

@@ -55,35 +55,35 @@ use App\Http\Controllers\MyAuth\VerificationController;
 //     return view('welcome');
 // });
 
+Route::middleware(['unauth'])->group(function () {
+    Route::controller(LoginController::class)->group(function() {
+        Route::get('/login','index')->name('login');
+        Route::post('/login','login');
 
-Route::controller(LoginController::class)->group(function() {
-    Route::get('/login','index')->name('login');
-    Route::post('/login','login');
+    });
 
-    Route::get('/logout','logout');
+    Route::controller(RegisterController::class)->group(function() {
+        Route::get('/register','showRegistrationForm');
+        Route::post('/register','register');
 
+    });
+
+    Route::controller(VerificationController::class)->group(function() {
+        Route::get('/verify-email/{id}/{token}','verifyEmail');
+        Route::post('/resend-verification-email', 'resendVerificationEmail');
+    });
+
+
+    Route::controller(ForgotPasswordController::class)->group(function() {
+        Route::get('forgot-password','showForgotPasswordForm');
+        Route::post('send-otp','sendOtp');
+        Route::get('verify-otp','showVerifyOtpForm');
+        Route::post('verify-otp','verifyOtp');
+        Route::get('reset-password','showResetPasswordForm');
+        Route::post('reset-password','resetPassword');
+    });
 });
 
-Route::controller(RegisterController::class)->group(function() {
-    Route::get('/register','showRegistrationForm');
-    Route::post('/register','register');
-
-});
-
-Route::controller(VerificationController::class)->group(function() {
-    Route::get('/verify-email/{id}/{token}','verifyEmail');
-    Route::post('/resend-verification-email', 'resendVerificationEmail');
-});
-
-
-Route::controller(ForgotPasswordController::class)->group(function() {
-    Route::get('forgot-password','showForgotPasswordForm');
-    Route::post('send-otp','sendOtp');
-    Route::get('verify-otp','showVerifyOtpForm');
-    Route::post('verify-otp','verifyOtp');
-    Route::get('reset-password','showResetPasswordForm');
-    Route::post('reset-password','resetPassword');
-});
 
 
 Route::controller(FrontendController::class)->group(function() {
@@ -117,6 +117,11 @@ Route::controller(App\Http\Controllers\Frontend\ReviewController::class)->group(
 
 Route::middleware(['auth','admin_only_redirect','verified'])->group(function () {
 
+    Route::controller(LoginController::class)->group(function() {
+        Route::get('/logout','logout');
+
+    });
+
     Route::controller(WishlistController::class)->group(function(){
         Route::get('/wishlist', 'index');
     });
@@ -134,6 +139,7 @@ Route::middleware(['auth','admin_only_redirect','verified'])->group(function () 
     Route::controller(OrderController::class)->group(function(){
         Route::get('/orders', 'index');
         Route::get('/orders/{orderId}', 'show');
+        Route::post('/orders/cancel/{orderId}' ,'cancelOrder');
 
     });
 
@@ -229,6 +235,8 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin','verified'])->group(functi
         Route::get('/invoice/{orderId}','viewInvoice');
         Route::get('/invoice/{orderId}/generate','generateInvoice');
         Route::get('/invoice/{orderId}/mail','mailInvoice');
+        
+        Route::post('/orders/refund/{orderId}', 'processRefund');
 
 
 

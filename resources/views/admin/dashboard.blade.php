@@ -82,6 +82,20 @@
             <!-- Additional Info (Reviews, Users, etc.) -->
             <div class="row">
                 <div class="col-md-3">
+                    <div class="card card-body bg-warning text-white mb-3">
+                        <label>Cancelled Orders</label>
+                        <h1>{{ $cancelledOrdersCount }}</h1>
+                        <a href="{{ url('admin/orders?status=cancelled') }}" class="text-white">View</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-body bg-dark text-white mb-3">
+                        <label>Pending Refunds</label>
+                        <h1>{{ $pendingRefundCount }}</h1>
+                        <a href="{{ url('admin/orders?refund_status=pending') }}" class="text-white">View</a>
+                    </div>
+                </div>
+                <div class="col-md-3">
                     <div class="card card-body bg-danger text-white mb-3">
                         <label>Total Reviews</label>
                         <h1>{{ $totalReviews }}</h1>
@@ -129,7 +143,7 @@
             <!-- Sales by Year and Month Charts -->
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card card-body bg-light mb-3">
+                    <div class="card card-body mb-3" style="background-color: #191c24">
                         <h4>Sales by Year</h4>
                         <canvas id="salesByYearChart"></canvas>
                     </div>
@@ -138,7 +152,7 @@
 
             <div class="row">
                 <div class="col-md-12">
-                    <div class="card card-body bg-light mb-3">
+                    <div class="card card-body mb-3 " style="background-color: #191c24">
                         <h4>Sales by Month (This Year)</h4>
                         <canvas id="salesByMonthChart"></canvas>
                     </div>

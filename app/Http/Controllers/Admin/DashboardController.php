@@ -21,7 +21,7 @@ use Illuminate\Support\Facades\Hash;
 class DashboardController extends Controller
 {
     public function index() {
-        
+
         $totalProducts = Product::count();
         $totalCategories = Category::count();
         $totalSubcategories = Subcategory::count();
@@ -34,33 +34,48 @@ class DashboardController extends Controller
 
         // Sales data
         $todayDate = Carbon::now()->format('d-m-Y');
+        $startOfDay = Carbon::today()->startOfDay();  // Start of today
+        $endOfDay = Carbon::today()->endOfDay();
         $thisMonth = Carbon::now()->format('m');
         $thisYear = Carbon::now()->format('Y');
 
         // Total sales (total price) for different periods
-        $totalSales = Order::sum('total_price');
-        $todaySales = Order::whereDate('created_at', $todayDate)->sum('total_price');
-        $thisMonthSales = Order::whereMonth('created_at', $thisMonth)->sum('total_price');
-        $thisYearSales = Order::whereYear('created_at', $thisYear)->sum('total_price');
+        $totalSales = Order::where('status_message', '!=', 'Cancelled')->sum('total_price');
+        $todaySales = Order::whereBetween('created_at', [$startOfDay, $endOfDay])
+                   ->where('status_message', '!=', 'Cancelled')
+                   ->sum('total_price');
+        $thisMonthSales = Order::whereMonth('created_at', $thisMonth)
+                               ->where('status_message', '!=', 'Cancelled')
+                               ->sum('total_price');
+        $thisYearSales = Order::whereYear('created_at', $thisYear)
+                              ->where('status_message', '!=', 'Cancelled')
+                              ->sum('total_price');
 
-        // Sales data for charting by year and month
+        // Sales data for charting by year and month, excluding cancelled orders
         $salesByYear = Order::selectRaw('YEAR(created_at) as year, SUM(total_price) as total_sales')
+                            ->where('status_message', '!=', 'Cancelled')
                             ->groupBy('year')
                             ->orderBy('year')
                             ->get();
 
         $salesByMonth = Order::selectRaw('MONTH(created_at) as month, SUM(total_price) as total_sales')
                              ->whereYear('created_at', $thisYear)
+                             ->where('status_message', '!=', 'Cancelled')
                              ->groupBy('month')
                              ->orderBy('month')
                              ->get();
 
+        // New counts for cancelled orders and pending refunds
+        $cancelledOrdersCount = Order::where('status_message', 'Cancelled')->count();
+        $pendingRefundCount = Order::where('refund_status', 'Pending')->where('payment_mode','Razorpay')->where('status_message','Cancelled')->count();
+
         return view('admin.dashboard', compact(
             'totalProducts', 'totalCategories', 'totalSubcategories', 'totalBrands', 'totalAllUsers',
             'totalReviews', 'totalContacts', 'totalUser', 'totalAdmin', 'totalSales', 'todaySales',
-            'thisMonthSales', 'thisYearSales', 'salesByYear', 'salesByMonth'
+            'thisMonthSales', 'thisYearSales', 'salesByYear', 'salesByMonth', 'cancelledOrdersCount', 'pendingRefundCount'
         ));
     }
+
 
 
     public function profileShow(){

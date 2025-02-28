@@ -23,6 +23,10 @@ class Order extends Model
         'payment_id',
         'coupon_code',
         'total_price',
+        'cancellation_reason',
+        'refund_status',
+        'refund_amount',
+        'refund_processed_at'
         ];
 
         public function orderItems()

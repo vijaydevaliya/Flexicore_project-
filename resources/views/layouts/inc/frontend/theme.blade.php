@@ -2,7 +2,7 @@
     <link href="https://fonts.googleapis.com/css2?family={{ urlencode($theme->font_style) }}&display=swap" rel="stylesheet">
 @endif
 <style>
-    
+
     *{
         font-family: "{{ $theme->font_style }}", serif;
     }

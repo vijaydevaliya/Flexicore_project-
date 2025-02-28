@@ -66,5 +66,6 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
        'isAdmin' => \App\Http\Middleware\AdminMiddleware::class,
        'admin_only_redirect' => \App\Http\Middleware\AdminOnlyRedirect::class,
+        'unauth' => \App\Http\Middleware\UnAuth::class,
     ];
 }

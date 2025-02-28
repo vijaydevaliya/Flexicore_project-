@@ -6,6 +6,13 @@
 
 
 <div class="row">
+        @if (session('success'))
+        <h5 class="alert alert-success mb-2">{{ session('success') }}</h5>
+        @endif
+        @if (session('error'))
+        <h5 class="alert alert-danger mb-2">{{ session('error') }}</h5>
+        @endif
+
     <div class="col-md-12">
         <div class="card">
             <div class="card-header">
@@ -25,11 +32,23 @@
                             <label for="status">Filter By Status</label>
                             <select name="status" class="form-select text-white">
                                 <option value="">Select All Status</option>
-                                <option value="in progress" {{ request('status') == "in progress" ? 'selected' : '' }}>In Progress</option>
-                                <option value="completed" {{ request('status') == "completed" ? 'selected' : '' }}>Completed</option>
-                                <option value="pending" {{ request('status') == "pending" ? 'selected' : '' }}>Pending</option>
-                                <option value="cancelled" {{ request('status') == "cancelled" ? 'selected' : '' }}>Cancelled</option>
-                                <option value="out-for-delivery" {{ request('status') == "out-for-delivery" ? 'selected' : '' }}>Out for delivery</option>
+                                <option value="Order Placed" {{ request('status') == "Order Placed" ? 'selected' : '' }}>Order Placed</option>
+                                <option value="Order Placed" {{ request('status') == "Order Placed" ? 'selected' : '' }}>Order Placed</option>
+                                    <option value="Order Confirmed" {{ request('status') == "Order Confirmed" ? 'selected' : '' }}>Order Confirmed</option>
+                                    <option value="Packed" {{ request('status') == "Packed" ? 'selected' : '' }}>Packed</option>
+                                    <option value="Shipped" {{ request('status') == "Shipped" ? 'selected' : '' }}>Shipped</option>
+                                    <option value="Out for Delivery" {{ request('status') == "Out for Delivery" ? 'selected' : '' }}>Out for Delivery</option>
+                                    <option value="Delivered" {{ request('status') == "Delivered" ? 'selected' : '' }}>Delivered</option>
+                                    <option value="Cancelled" {{ request('status') == "Cancelled" ? 'selected' : '' }}>Cancelled</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label for="refund_status">Filter By Refund Status</label>
+                            <select name="refund_status" class="form-select text-white">
+                                <option value="">Select All Refund Status</option>
+                                <option value="Pending" {{ request('refund_status') == "Pending" ? 'selected' : '' }}>Pending</option>
+                                <option value="Processed" {{ request('refund_status') == "Processed" ? 'selected' : '' }}>Processed</option>
+                                <option value="Failed" {{ request('refund_status') == "Failed" ? 'selected' : '' }}>Failed</option>
                             </select>
                         </div>
                         <div class="col-md-3">
@@ -38,7 +57,7 @@
                         </div>
                     </div>
                 </form>
-
+                <br>    
 
                 <div class="table-responsive">
                         <table id="Table" class="table table-bordered table-hover">
@@ -62,6 +81,17 @@
                                     <td>{{ $order->status_message }}</td>
                                     <td>
                                         <a href="{{url('admin/orders/'.$order->id)}}" class="btn btn-sm btn-primary">View</a>
+                                        @if($order->status_message == 'Cancelled' && $order->payment_mode != 'Cash on Delivery' && $order->refund_status == "Pending")
+                                        <form action="{{ url('admin/orders/refund/'.$order->id) }}" method="POST">
+                                            @csrf
+                                            <button type="submit" class="btn btn-sm btn-success">Process Refund</button>
+                                        </form>
+                                        @elseif($order->refund_status == 'Processed')
+                                            <span class="text-success">Refund Processed</span>
+                                        @elseif($order->refund_status == 'Failed')
+                                            <span class="text-danger">Refund Failed</span>
+
+                                        @endif
                                     </td>
                                 </tr>
                                 @empty
