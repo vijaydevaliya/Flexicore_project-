@@ -126,7 +126,7 @@
                                     <td width="10%">{{ $item->quantity }}</td>
                                     <td width="10%" class="fw-bold">₹{{ $item->price * $item->quantity }}</td>
                                     <td width="15%">
-                                        @if ($order->status_message == "completed")
+                                        @if ($order->status_message == "Delivered")
                                             @if (!$item->review)
                                                 <a href="{{ url('/reviews/' . $item->id) }}" class="btn btn-primary btn-sm">Write a Review</a>
                                             @else
