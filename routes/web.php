@@ -114,13 +114,14 @@ Route::controller(App\Http\Controllers\Frontend\ReviewController::class)->group(
 });
 
 
+Route::controller(LoginController::class)->middleware(['auth','verified'])->group(function() {
+    Route::get('/logout','logout');
+});
+
 
 Route::middleware(['auth','admin_only_redirect','verified'])->group(function () {
 
-    Route::controller(LoginController::class)->group(function() {
-        Route::get('/logout','logout');
 
-    });
 
     Route::controller(WishlistController::class)->group(function(){
         Route::get('/wishlist', 'index');
@@ -159,6 +160,7 @@ Route::middleware(['auth','admin_only_redirect','verified'])->group(function () 
 
 
 Route::prefix('admin')->middleware(['auth', 'isAdmin','verified'])->group(function () {
+
 
 
     Route::controller(DashboardController::class)->group(function(){
@@ -235,7 +237,7 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin','verified'])->group(functi
         Route::get('/invoice/{orderId}','viewInvoice');
         Route::get('/invoice/{orderId}/generate','generateInvoice');
         Route::get('/invoice/{orderId}/mail','mailInvoice');
-        
+
         Route::post('/orders/refund/{orderId}', 'processRefund');
 
 
