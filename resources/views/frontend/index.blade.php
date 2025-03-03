@@ -283,18 +283,18 @@
 @section('script')
 <script>
     // GSAP Animation for Mouse Hover Effect on Product Cards
-    gsap.from(".product-card", {
-        opacity: 0,
-        scale: 0.8,
-        duration: 0.5,
-        stagger: 0.3,
-        ease: "power2.out",
-        scrollTrigger: {
-            trigger: ".product-card",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        }
-    });
+    // gsap.from(".product-card", {
+    //     opacity: 0,
+    //     scale: 0.8,
+    //     duration: 0.5,
+    //     stagger: 0.3,
+    //     ease: "power2.out",
+    //     scrollTrigger: {
+    //         trigger: ".product-card",
+    //         start: "top 80%",
+    //         toggleActions: "play none none reverse"
+    //     }
+    // });
 
     // Animate carousel captions on entry
     gsap.from(".carousel-caption", {
@@ -320,18 +320,18 @@
     });
 
     // Scroll-based animation for product cards
-    gsap.from(".product-card-img img", {
-        opacity: 0,
-        y: 100,
-        duration: 0.8,
-        stagger: 0.3,
-        ease: "power4.out",
-        scrollTrigger: {
-            trigger: ".product-card-img img",
-            start: "top 80%",
-            toggleActions: "play none none reverse"
-        }
-    });
+    // gsap.from(".product-card-img img", {
+    //     opacity: 0,
+    //     y: 100,
+    //     duration: 0.8,
+    //     stagger: 0.3,
+    //     ease: "power4.out",
+    //     scrollTrigger: {
+    //         trigger: ".product-card-img img",
+    //         start: "top 80%",
+    //         toggleActions: "play none none reverse"
+    //     }
+    // });
 
     // ScrollTrigger for smooth fade-in of the new arrivals and trending sections
     ScrollTrigger.create({

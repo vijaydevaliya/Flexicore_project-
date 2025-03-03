@@ -76,7 +76,6 @@
                             @endif
                         @endforeach
                     </div>
-
                     @else
                         <h5>Cancellation Reason</h5>
                         <hr>
