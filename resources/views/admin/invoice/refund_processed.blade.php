@@ -10,9 +10,12 @@
 
     <p><strong>Refund Amount:</strong> ₹{{ number_format($order->refund_amount, 2) }}</p>
 
+    <p>Your refund has been approved by our admin team, and the processing through Razorpay may take 2 to 4 business days to reflect in your account.</p>
+
     <p>If you have any further questions or concerns, feel free to reach out to our support team.</p>
 
     <p>Thank you for shopping with us!</p>
+
     <p>Best regards,<br>The {{ $appSetting->website_name ?? 'MegaMart' }} Team</p>
 </body>
 </html>
