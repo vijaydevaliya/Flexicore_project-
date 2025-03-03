@@ -116,7 +116,7 @@
 <style>
 .filter-sidebar {
     position: sticky;
-    top: 20%;
+    top: 30%;
     z-index: 1000;
 }
 </style>
@@ -126,17 +126,17 @@
 @push('scripts')
 <script>
     // Animate the filter sidebar
-    gsap.from(".filter-sidebar", {
-        x: -200,
-        opacity: 0,
-        duration: 0.8,
-        ease: "power3.out",
-        scrollTrigger: {
-            trigger: ".filter-sidebar",
-            start: "top 90%",
-            toggleActions: "play none none reverse"
-        }
-    });
+    // gsap.from(".filter-sidebar", {
+    //     x: -100,
+    //     opacity: 0,
+    //     duration: 0.8,
+    //     ease: "power3.out",
+    //     scrollTrigger: {
+    //         trigger: ".filter-sidebar",
+    //         start: "top 90%",
+    //         toggleActions: "play none none reverse"
+    //     }
+    // });
 
     // Animate product name fade-in
     gsap.from(".product-name", {

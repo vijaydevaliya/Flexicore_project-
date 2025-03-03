@@ -1,4 +1,7 @@
 <div class="main-navbar shadow-sm sticky-top">
+    <marquee direction="left" style="color: {{$theme->primary_color}}; background-color: {{$theme->text_color}}; padding: 5px; font-weight: bold;">
+        This eCommerce website is created only for educational purposes and was developed by Mayur Chavda.
+      </marquee>
     <div class="top-navbar text-light py-2">
         <div class="container-fluid">
             <div class="row align-items-center">
