@@ -42,7 +42,7 @@
                                         </a>
                                     </h5>
                                     <p class="card-text">{{ Str::limit(htmlspecialchars($relatedPost->medium_description), 100) }}</p>
-                                    <a href="{{ url('blog/show/'.$relatedPost->slug) }}" class="btn btn-primary">Read More</a>
+                                    <a href="{{ url('blog/show/'.$relatedPost->slug) }}" class="btn" style="background-color: {{$theme->primary_color}}; color:{{$theme->text_color}};">Read More</a>
                                 </div>
                             </div>
                         @endif

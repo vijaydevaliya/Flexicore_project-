@@ -15,6 +15,7 @@
 	<meta name="keywords" content="@yield('meta_keyword')">
 	<meta name="author" content="Mayur Chavda">
 
+    <link rel="icon" href="{{ asset('logo/favicon.png') }}" type="image/x-icon">
 	<!-- Fonts -->
 	<link rel="dns-prefetch" href="//fonts.bunny.net">
 	<link href="https://fonts.bunny.net/css?family=Nunito" rel="stylesheet">

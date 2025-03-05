@@ -7,7 +7,7 @@
     <!-- CSRF Token -->
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-
+    <link rel="icon" href="{{ asset('logo/favicon.png') }}" type="image/x-icon">
     <title>@yield('title') | {{ config('app.name', 'Laravel') }}</title>
 
     <!-- Styles -->
@@ -31,7 +31,7 @@
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 	@yield('style')
-    
+
     @livewireStyles
 
 </head>
