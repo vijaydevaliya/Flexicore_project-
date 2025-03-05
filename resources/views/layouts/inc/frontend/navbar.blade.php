@@ -120,6 +120,9 @@
                         </li>
                     @endforeach
                     <li class="nav-item">
+                        <a style="color:{{$theme->text_color}};"  class="nav-link px-3 py-2 nav-link-hover {{ Request::is('blogs') ? 'active' : '' }}" href="{{url('blogs')}}">Blogs</a>
+                    </li>
+                    <li class="nav-item">
                         <a style="color:{{$theme->text_color}};"  class="nav-link px-3 py-2 nav-link-hover {{ Request::is('about-us') ? 'active' : '' }}" href="{{url('about-us')}}">About Us</a>
                     </li>
                     <li class="nav-item">

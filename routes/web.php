@@ -15,7 +15,7 @@ use App\Http\Controllers\Admin\LocationController;
 use App\Http\Controllers\Admin\ThemeSettingController;
 use App\Http\Controllers\Admin\ProductRecommendationController;
 use App\Http\Controllers\Admin\CouponController;
-
+use App\Http\Controllers\Admin\BlogController;
 
 
 
@@ -107,6 +107,12 @@ Route::controller(App\Http\Controllers\Frontend\ContactController::class)->group
     Route::post('/contact', 'contactStore')->middleware('admin_only_redirect');
 });
 
+Route::controller(App\Http\Controllers\Frontend\BlogController::class)->group(function() {
+    Route::get('/blogs', 'index')->middleware('admin_only_redirect');
+    Route::get('/blog/show/{slug}', 'show')->middleware('admin_only_redirect');
+    Route::get('/blog/filter', 'filter')->name('blog.filter');
+});
+
 Route::controller(App\Http\Controllers\Frontend\ReviewController::class)->group(function() {
     Route::get('/reviews/{orderItemId}','create')->middleware('admin_only_redirect');
     Route::post('/reviews/{orderItemId}', 'store')->middleware('admin_only_redirect');
@@ -170,6 +176,25 @@ Route::prefix('admin')->middleware(['auth', 'isAdmin','verified'])->group(functi
         Route::post('/profile', 'updateUserDetails');
         Route::get('/change-password', 'passwordCreate');
         Route::post('/change-password', 'changePassword');
+    });
+
+
+    Route::controller(BlogController::class)->group(function(){
+    Route::get('blogcategories', 'manageCategory');
+    Route::get('blogcategory/createblogcategory', 'createCategory');
+    Route::post('blogcategory/store', 'storeCategory');
+    Route::get('blogcategory/edit/{id}', 'editCategory');
+    Route::put('blogcategory/update/{id}', 'updateCategory');
+    Route::delete('blogcategory/delete/{id}', 'deleteCategory');
+
+    Route::get('blog/posts', 'index');
+    Route::get('blog/post/createpost','create');
+    Route::post('blog/post/store', 'store');
+    Route::get('blog/post/editpost/{id}', 'edit');
+    Route::put('blog/post/update/{id}', 'update');
+    Route::delete('blog/post/deletepost/{id}', 'destroy');
+
+
     });
 
     Route::controller(AboutPageController::class)->group(function(){

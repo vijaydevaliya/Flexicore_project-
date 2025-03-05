@@ -100,6 +100,32 @@
             </ul>
         </div>
     </li>
+    <li class="nav-item menu-items">
+        <a class="nav-link" data-bs-toggle="collapse" href="#blogDropdown" aria-expanded="false" aria-controls="blogDropdown">
+            <span class="menu-icon">
+                <i class="mdi mdi-newspaper"></i>
+            </span>
+            <span class="menu-title">Blogs</span>
+            <i class="menu-arrow"></i>
+        </a>
+        <div class="collapse" id="blogDropdown">
+            <ul class="nav flex-column sub-menu">
+                {{-- <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/blogcategory/createblogcategory') }}">Add Category</a>
+                </li> --}}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/blogcategories') }}">Manage Categories</a>
+                </li>
+                {{-- <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/blogpost/create') }}">Add Post</a>
+                </li> --}}
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ url('admin/blog/posts') }}">Manage Posts</a>
+                </li>
+            </ul>
+        </div>
+    </li>
+
 
     <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#couponsDropdown" aria-expanded="false" aria-controls="couponsDropdown">
