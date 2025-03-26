@@ -31,14 +31,14 @@
                         @forelse ($recommendations as $recommendation)
                         <tr>
                             <td>{{ $recommendation->id }}</td>
-                            <td>
+                            <td class="text-ellipsis">
                                 @if ($recommendation->product)
                                     {{ $recommendation->product->name }}
                                 @else
                                     No Product
                                 @endif
                             </td>
-                            <td>
+                            <td class="text-ellipsis">
                                 @if ($recommendation->recommendedProduct)
                                     {{ $recommendation->recommendedProduct->name }}
                                 @else
@@ -96,5 +96,12 @@
         deleteForm.action = `/admin/recommendationDelete/${recommendationId}`;
     });
 </script>
-
+<style>
+    .text-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 200px; /* Adjust the width according to your needs */
+}
+</style>
 @endsection
