@@ -8,7 +8,7 @@
             <div class="card-header">
                 <h3>
                     Edit Category
-                    <a href="{{url ('admin/categoryIndex')}}" class="btn btn-sm btn-danger text-white float-end">BACK</a>
+                    <a href="{{url ('admin/category/index')}}" class="btn btn-sm btn-danger text-white float-end">BACK</a>
                 </h3>
             </div>
             <div class="card-body">
