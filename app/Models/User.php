@@ -31,7 +31,7 @@ class User extends Authenticatable
 
     public function userDetail()
     {
-        return $this->hasOne(userDetail::class, 'user_id', 'id');
+        return $this->hasOne(UserDetail::class, 'user_id', 'id');
     }
 
     /**
