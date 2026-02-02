@@ -27,7 +27,7 @@ class ProductFormRequest extends FormRequest
                 'integer'
             ],
             'subcategory_id' => [
-                'required',
+                'nullable',
                 'integer'
             ],
             'name' => [
@@ -40,7 +40,7 @@ class ProductFormRequest extends FormRequest
                 'max:255'
             ],
             'brand' => [
-                'required',
+                'nullable',
                 'string',
                 'max:255'
             ],
@@ -53,15 +53,15 @@ class ProductFormRequest extends FormRequest
                 'string'
             ],
             'original_price' => [
-                'required',
+                'nullable',
                 'integer'
             ],
             'selling_price' => [
-                'required',
+                'nullable',
                 'integer'
             ],
             'quantity' => [
-                'required',
+                'nullable',
                 'integer'
             ],
             'trending' => [
@@ -72,16 +72,16 @@ class ProductFormRequest extends FormRequest
                'nullable'
             ],
             'meta_title' => [
-                'required',
+                'nullable',
                 'string',
                 'max:255'
             ],
              'meta_keyword' => [
-                'required',
+                'nullable',
                 'string'
             ],
              'meta_description' => [
-                'required',
+                'nullable',
                 'string'
             ],
 

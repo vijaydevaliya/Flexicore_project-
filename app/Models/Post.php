@@ -15,4 +15,10 @@ class Post extends Model
     {
         return $this->belongsTo(BlogCategory::class);
     }
+
+    public function user()
+{
+    return $this->belongsTo(User::class, 'user_id'); // assuming posts table has user_id column
+}
+
 }

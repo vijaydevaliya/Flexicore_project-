@@ -1,6 +1,6 @@
 @extends('layouts.admin')
 
-@section('title', 'Inquiries Reply')
+@section('title', 'Contact Reply')
 
 @section('content')
 

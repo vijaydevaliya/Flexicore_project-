@@ -13,35 +13,67 @@ use App\Models\AboutPageSection;
 use App\Models\LocationSetting;
 class FrontendController extends Controller
 {
-    //
-    public function index(){
+    public function index()
+{
+    $sliders = Slider::where('status', '0')->get();
+    $trendingProducts = Product::where('trending', '1')->latest()->take(15)->get();
+    $newArrivalProducts = Product::with(['productImages', 'Category', 'subcategory'])
+        ->latest()
+        ->take(20)
+        ->get();
 
-        $sliders = Slider::where('status','0')->get();
-        $trendingProducts = Product::where('trending','1')->latest()->take(15)->get();
-        $newArrivalProducts = Product::latest()->take(14)->get();
-        $featuredProducts = Product::where('featured','1')->latest()->take(14)->get();
-        $categories = Category::all();
-        $brands = Brand::all();
-        return view("frontend.index",compact('sliders','trendingProducts','newArrivalProducts','featuredProducts','categories',
-        'brands'));
+    $featuredProducts = Product::where('featured', '1')->latest()->take(14)->get();
+
+    // ✅ Fetch only active categories (status = 0)
+    $categories = Category::where('status', '0')->take(10)->get();
+
+    $brands = Brand::all();
+
+    return view('home.index3', compact(
+        'sliders',
+        'trendingProducts',
+        'newArrivalProducts',
+        'featuredProducts',
+        'categories',
+        'brands'
+    ));
+}
+
+   public function AllProducts()
+{
+    // Get all active categories
+    $categories = Category::where('status','0')->get();
+
+    // Get all active products
+    $products = Product::where('status','0')->with('category', 'productImages')->get();
+
+    // Pass both to the view
+    // return view("frontend.collection.category.index", compact('categories', 'products'));
+    return view("pages.projects", compact('categories', 'products'));
+
+}
+
+
+    public function products($category_slug)
+{
+    // Find category by slug
+    $category = Category::where('slug', $category_slug)->where('status', '0')->first();
+
+    if (!$category) {
+        abort(404);
     }
 
-    public function categories(){
+    // Fetch products only for this category (active ones)
+    $products = Product::with(['category', 'subcategory', 'productImages'])
+        ->where('category_id', $category->id)
+        ->where('status', '0')
+        ->get();
 
-        $categories = Category::where('status','0')->get();
-        return view("frontend.collection.category.index",compact('categories'));
-    }
+    return view('frontend.collection.product.index', compact('products', 'category'));
+}
 
-    public function products($category_slug){
-        $category = Category::where('slug',$category_slug)->first();
-        $subcategories = Subcategory::where('category_id',$category->id)->get();
-        if($category){
-            return view("frontend.collection.product.index",compact('category','subcategories'));
-            }else{
-                return redirect()->back();
-                }
 
-    }
+
 
     public function subcategoryProductShow(string $category_slug , string $subcategory_slug){
 
@@ -181,14 +213,18 @@ class FrontendController extends Controller
     {
 
         $sections = AboutPageSection::orderBy('style','asc')->get();
-        return view("frontend.about-us",compact('sections'));
+        return view("pages.about",compact('sections'));
+    
     }
 
     public function contactUs()
     {
         $location = LocationSetting::first();
-        return view("frontend.contact-us",compact('location'));
+        return view("pages.contact",compact('location'));
     }
 
-
+      public function details()
+    {
+        return view('pages.Inquiry');
+    }
 }

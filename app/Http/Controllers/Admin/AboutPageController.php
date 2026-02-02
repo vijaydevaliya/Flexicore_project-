@@ -12,8 +12,9 @@ class AboutPageController extends Controller
 {
     public function index()
     {
-        $sections = AboutPageSection::all();
-        return view('admin.about.index', compact('sections'));
+        $sections = AboutPageSection::all()->groupBy('style');
+
+        return view('pages.about', compact('sections'));
     }
 
     public function create()
@@ -113,4 +114,5 @@ class AboutPageController extends Controller
 
         return redirect('admin/about')->with('message','Section Deleted Successfully');
     }
+
 }

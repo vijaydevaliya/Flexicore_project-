@@ -15,16 +15,26 @@ class BlogController extends Controller
         $postsWithoutImages = Post::with('category')->whereNull('image')->get();
         $categories = BlogCategory::all();
 
-        return view('frontend.blog.index', compact('postsWithImages', 'postsWithoutImages', 'categories'));
+        return view('pages.blog', compact('postsWithImages', 'postsWithoutImages', 'categories'));
     }
 
+    // public function show($slug)
+    // {
+    //     $post = Post::where('slug', $slug)->firstOrFail();
+    //     $categories = BlogCategory::all();
+    //     $allPosts = Post::whereNotIn('id', [$post->id])->take(7)->get();
+    //     return view('frontend.blog.show', compact('post','categories','allPosts'));
+    // }
     public function show($slug)
-    {
-        $post = Post::where('slug', $slug)->firstOrFail();
-        $categories = BlogCategory::all();
-        $allPosts = Post::whereNotIn('id', [$post->id])->take(7)->get();
-        return view('frontend.blog.show', compact('post','categories','allPosts'));
-    }
+{
+    $post = Post::with('user')->where('slug', $slug)->firstOrFail();
+    $categories = BlogCategory::all();
+    $allPosts = Post::with('user')->whereNotIn('id', [$post->id])->take(14)->get();
+
+    return view('frontend.blog.show', compact('post', 'categories', 'allPosts'));
+}
+
+
 
         public function filter(Request $request)
     {

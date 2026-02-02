@@ -1,10 +1,13 @@
 
 
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
+
     <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
-      <a class="sidebar-brand brand-logo text-white" href="{{ URL::to('/') }}/admin/dashboard" ><span>MegaMart</span></a>
-      <a class="sidebar-brand brand-logo-mini text-white" href="{{ URL::to('/') }}/admin/dashboard"><span>MM</span></a>
+        <a href="/home">
+            <img src="{{ asset('assets/logo/logo.png') }}" title="Flexicore" alt="logo" />
+        </a>
     </div>
+
     <ul class="nav">
 
       <li class="nav-item menu-items">
@@ -15,14 +18,7 @@
           <span class="menu-title">Dashboard</span>
         </a>
       </li>
-      <li class="nav-item menu-items">
-        <a class="nav-link" href="{{url('/admin/orders')}}">
-          <span class="menu-icon">
-            <i class="mdi mdi-cart"></i>
-          </span>
-          <span class="menu-title">Orders</span>
-        </a>
-      </li>
+
       <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#categoriesDropdown" aria-expanded="false" aria-controls="categoriesDropdown">
           <span class="menu-icon">
@@ -43,7 +39,7 @@
         </div>
       </li>
 
-      <li class="nav-item menu-items">
+      {{-- <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#subCategoriesDropdown" aria-expanded="false" aria-controls="subCategoriesDropdown">
           <span class="menu-icon">
             <i class="mdi mdi-folder-multiple-outline"></i>
@@ -61,7 +57,7 @@
             </li>
         </ul>
         </div>
-      </li>
+      </li> --}}
       <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#productsDropdown" aria-expanded="false" aria-controls="productsDropdown">
           <span class="menu-icon">
@@ -81,7 +77,7 @@
         </ul>
         </div>
       </li>
-      <li class="nav-item menu-items">
+      {{-- <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#recommendationsDropdown" aria-expanded="false" aria-controls="recommendationsDropdown">
             <span class="menu-icon">
                 <i class="mdi mdi-heart"></i>
@@ -99,7 +95,7 @@
                 </li>
             </ul>
         </div>
-    </li>
+    </li> --}}
     <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#blogDropdown" aria-expanded="false" aria-controls="blogDropdown">
             <span class="menu-icon">
@@ -127,7 +123,7 @@
     </li>
 
 
-    <li class="nav-item menu-items">
+    {{-- <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#couponsDropdown" aria-expanded="false" aria-controls="couponsDropdown">
             <span class="menu-icon">
                 <i class="mdi mdi-tag"></i>
@@ -145,11 +141,8 @@
                 </li>
             </ul>
         </div>
-    </li>
-
-
-
-      <li class="nav-item menu-items">
+    </li> --}}
+      {{-- <li class="nav-item menu-items">
         <a class="nav-link" href="{{ url('admin/brands') }}">
           <span class="menu-icon">
             <i class="mdi mdi-folder"></i>
@@ -157,8 +150,8 @@
           <span class="menu-title">Brands</span>
           <i class="menu-arrow"></i>
         </a>
-      </li>
-      <li class="nav-item menu-items">
+      </li> --}}
+      {{-- <li class="nav-item menu-items">
         <a class="nav-link" href="{{ url('admin/colors') }} ">
           <span class="menu-icon">
             <i class="mdi mdi-palette"></i>
@@ -166,7 +159,7 @@
           <span class="menu-title">Colors</span>
           <i class="menu-arrow"></i>
         </a>
-      </li>
+      </li> --}}
       <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#usersDropdown" aria-expanded="false" aria-controls="usersDropdown">
           <span class="menu-icon">
@@ -195,6 +188,14 @@
         </a>
        </li>
         <li class="nav-item menu-items">
+        <a class="nav-link" href="{{ url('admin/inquiry') }}">
+            <span class="menu-icon">
+                <i class="mdi mdi-email-outline"></i>
+            </span>
+            <span class="menu-title"> Inquiries</span>
+        </a>
+       </li>
+        <li class="nav-item menu-items">
             <a class="nav-link" href="{{ url('admin/reviews') }}">
                 <span class="menu-icon">
                     <i class="mdi mdi-comment-multiple-outline"></i>
@@ -202,14 +203,14 @@
                 <span class="menu-title">Reviews</span>
             </a>
         </li>
-      <li class="nav-item menu-items">
+      {{-- <li class="nav-item menu-items">
         <a class="nav-link" href="{{url('admin/sliders')}}">
           <span class="menu-icon">
             <i class="mdi mdi-presentation-play"></i>
           </span>
           <span class="menu-title">Home Slider</span>
         </a>
-      </li>
+      </li> --}}
       <li class="nav-item menu-items">
         <a class="nav-link" data-bs-toggle="collapse" href="#settingsDropdown" aria-expanded="false" aria-controls="settingsDropdown">
           <span class="menu-icon">
@@ -223,9 +224,9 @@
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('admin/site-settings') }}">Site Settings</a>
             </li>
-            <li class="nav-item">
+            {{-- <li class="nav-item">
                 <a class="nav-link" href="{{ url('admin/about') }}">About Page</a>
-            </li>
+            </li> --}}
             <li class="nav-item">
                 <a class="nav-link" href="{{ url('admin/location') }}">Location Page</a>
             </li>
@@ -237,4 +238,4 @@
       </li>
 
     </ul>
-  </nav>
+</nav>

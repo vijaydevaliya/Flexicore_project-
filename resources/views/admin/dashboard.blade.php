@@ -11,41 +11,6 @@
                 <p class="mb-md-0">Your analytics dashboard template.</p>
                 <hr>
             </div>
-
-            <!-- Sales Data Cards -->
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="card card-body bg-info text-white mb-3">
-                        <label>Total Sales</label>
-                        <h1>₹{{ number_format($totalSales, 2) }}</h1>
-                        <a href="{{ url('admin/orders') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card card-body bg-success text-white mb-3">
-                        <label>Today’s Sales</label>
-                        <h1>₹{{ number_format($todaySales, 2) }} </h1>
-                        <a href="{{ url('admin/orders') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card card-body bg-primary text-white mb-3">
-                        <label>This Month’s Sales</label>
-                        <h1>₹{{ number_format($thisMonthSales, 2) }}</h1>
-                        <a href="{{ url('admin/orders') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card card-body bg-danger text-white mb-3">
-                        <label>This Year’s Sales</label>
-                        <h1>₹{{ number_format($thisYearSales, 2) }}</h1>
-                        <a href="{{ url('admin/orders') }}" class="text-white">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <hr>
-
             <!-- Additional Cards (Products, Categories, etc.) -->
             <div class="row">
                 <div class="col-md-3">
@@ -63,39 +28,6 @@
                     </div>
                 </div>
                 <div class="col-md-3">
-                    <div class="card card-body bg-info text-white mb-3">
-                        <label>Total Subcategories</label>
-                        <h1>{{ $totalSubcategories }}</h1>
-                        <a href="{{ url('admin/category/Index') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card card-body bg-success text-white mb-3">
-                        <label>Total Brands</label>
-                        <h1>{{ $totalBrands }}</h1>
-                        <a href="{{ url('admin/brands') }}" class="text-white">View</a>
-                    </div>
-                </div>
-            </div>
-
-            <hr>
-            <!-- Additional Info (Reviews, Users, etc.) -->
-            <div class="row">
-                <div class="col-md-3">
-                    <div class="card card-body bg-warning text-white mb-3">
-                        <label>Cancelled Orders</label>
-                        <h1>{{ $cancelledOrdersCount }}</h1>
-                        <a href="{{ url('admin/orders?status=cancelled') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
-                    <div class="card card-body bg-dark text-white mb-3">
-                        <label>Pending Refunds</label>
-                        <h1>{{ $pendingRefundCount }}</h1>
-                        <a href="{{ url('admin/orders?refund_status=pending') }}" class="text-white">View</a>
-                    </div>
-                </div>
-                <div class="col-md-3">
                     <div class="card card-body bg-danger text-white mb-3">
                         <label>Total Reviews</label>
                         <h1>{{ $totalReviews }}</h1>
@@ -110,6 +42,7 @@
                     </div>
                 </div>
             </div>
+
 
             <hr>
 
@@ -139,25 +72,6 @@
             </div>
 
             <hr>
-
-            <!-- Sales by Year and Month Charts -->
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card card-body mb-3" style="background-color: #191c24">
-                        <h4>Sales by Year</h4>
-                        <canvas id="salesByYearChart"></canvas>
-                    </div>
-                </div>
-            </div>
-
-            <div class="row">
-                <div class="col-md-12">
-                    <div class="card card-body mb-3 " style="background-color: #191c24">
-                        <h4>Sales by Month (This Year)</h4>
-                        <canvas id="salesByMonthChart"></canvas>
-                    </div>
-                </div>
-            </div>
         </div>
     </div>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

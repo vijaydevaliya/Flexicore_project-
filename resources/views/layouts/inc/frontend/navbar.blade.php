@@ -1,222 +1,268 @@
-<div class="main-navbar shadow-sm sticky-top">
-    <marquee direction="left" style="color: {{$theme->primary_color}}; background-color: {{$theme->text_color}}; padding: 5px; font-weight: bold;">
-        This eCommerce website is created only for educational purposes and was developed by Mayur Chavda.
-      </marquee>
-    <div class="top-navbar text-light py-2">
-        <div class="container-fluid">
-            <div class="row align-items-center">
-                <div class="col-md-2 my-auto">
-                    <a href="{{url('/')}}">
-                    <h5 class="brand-name">
-                        <img src="{{asset($appSetting->logo)}}" alt="" srcset="" style="width:100%;max-width: 150px; height: auto;">
-                    </h5>
-                    </a>
-                </div>
+<header class="ts-header has-language has-currency has-hotline has-social">
+			<div class="overlay"></div>
 
-                <div class="col-md-5 my-auto">
-                    <form action="{{ url('search') }}" method="GET" role="search">
-                        <div class="input-group position-relative">
-                            <input type="search" value="{{ request()->input('search') }}" name="search" id="search-input" class="form-control rounded-pill" placeholder="Search products..." onkeyup="showSuggestions(this.value)" style="padding-right: 50px;">
-                            <button class="btn rounded-pill" type="submit" id="search-button" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%) translateX(25%); background-color:{{$theme->primary_color}}; color:{{$theme->text_color}};">
-                                <i class="fa fa-search"></i>
-                            </button>
-                        </div>
-                    </form>
-                    <ul id="suggestions-list" class="list-group position-absolute" style="z-index: 1000; width: 100%; max-width: 400px; margin-top: 5px; padding: 0; background-color: #ffffff; border: 1px solid #ddd; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); display: none;">
-                    </ul>
+			<div class="header-top">
+				<div class="container">
+					<div class="header-left">
+						{{-- <div class="header-info">
+							<div><i class="icon-tag"></i> Only this week <span class="amount">-20%</span> For all Sofas
+								and Couches</div><i class="icon-arrow"></i>
+							<div><a href="https://demo.theme-sky.com/cozycorner-serif/product-category/sofas/">Sofas and
+									Couches</a></div>
+						</div> --}}
+					</div>
+					{{-- <div class="header-right hidden-xs">
+						<nav class="nav-top">
+							<ul id="menu-top-header-menu" class="menu">
+								<li id="menu-item-11547"
+									class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11547"><a
+										href="/about-us">About Us</a>
+								</li>
+								<li id="menu-item-10431"
+									class="menu-item menu-item-type-post_type menu-item-object-page menu-item-10431"><a
+										href="/blogs">Blog</a></li>
+								<li id="menu-item-11546"
+									class="menu-item menu-item-type-post_type menu-item-object-page menu-item-11546"><a
+										href="/contact-us">Contact
+										Us</a></li>
+							</ul>
+						</nav>
+						<div class="header-language-currency">
+							<div class="header-language">
+								<div
+									class="wpml-ls-statics-shortcode_actions wpml-ls wpml-ls-legacy-dropdown js-wpml-ls-legacy-dropdown">
+									<ul>
+										<li tabindex="0"
+											class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-en wpml-ls-current-language wpml-ls-first-item wpml-ls-item-legacy-dropdown">
+											<a href="javascript: void(0)"
+												class="js-wpml-ls-item-toggle wpml-ls-item-toggle">
+												<span class="wpml-ls-native">English</span>
+											</a>
+											<ul class="wpml-ls-sub-menu">
+												<li class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-nl">
+													<a href="#" class="wpml-ls-link">
+														<span class="wpml-ls-native">Español</span>
+													</a>
+												</li>
+												<li
+													class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-de wpml-ls-last-item">
+													<a href="#" class="wpml-ls-link">
+														<span class="wpml-ls-native">Français</span>
+													</a>
+												</li>
+												<li
+													class="wpml-ls-slot-shortcode_actions wpml-ls-item wpml-ls-item-de wpml-ls-last-item">
+													<a href="#" class="wpml-ls-link">
+														<span class="wpml-ls-native">Português</span>
+													</a>
+												</li>
+											</ul>
+										</li>
+									</ul>
+								</div>
+							</div>
 
-                </div>
+							<div class="header-currency">
+								<div class="wcml_currency_switcher">
+									<a href="javascript: void(0)" class="wcml-cs-active-currency">$ USD</a>
+									<ul>
+										<li><a href="#">€ EUR</a></li>
+										<li><a href="#">£ GBP</a></li>
+									</ul>
+								</div>
+							</div>
+						</div>
+					</div> --}}
+				</div>
+			</div>
 
-                <div class="col-md-5 my-auto">
-                    <ul class="nav justify-content-end">
-                        <li class="nav-item">
-                            <a class="nav-link text-color cart-wishlist-badge" href="{{url('/cart')}}" style="color:{{$theme->text_color}};">
-                                <i class="fa fa-shopping-cart"></i>
-                                <span class="badge">@livewire('frontend.cart.cart-count')</span>
-                            </a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link cart-wishlist-badge" href="{{url('/wishlist')}}" style="color:{{$theme->text_color}};">
-                                <i class="fa fa-heart"></i>
-                                <span class="badge">@livewire('frontend.wishlist-count')</span>
-                            </a>
-                        </li>
+			<div class="header-template header-sticky">
+				<div class="header-middle">
+					<div class="container">
+						<div class="header-left">
+							<div class="logo-wrapper">
+								<div class="logo">
+									<a href="/home">
 
-                        @guest
-                        {{-- @if (Route::has('login'))
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="{{ route('login') }}">{{ __('Login') }}</a>
-                            </li>
-                        @endif --}}
-                        <li class="nav-item">
-                            <a class="nav-link btn" href="{{ url('/login') }}" style="background-color:{{$theme->primary_color}}; color:{{$theme->text_color}}; margin-left:10px;">Login</a>
-                        </li>
-                        <li class="nav-item">
-                            <a class="nav-link btn" href="{{ url('/register') }}" style="background-color:{{$theme->primary_color}}; color:{{$theme->text_color}}; margin-left:5px;">Register</a>
-                        </li>
+                                    <img src="{{ asset('assets/logo/logo.png') }}" alt="logo" title="FLEXICORE" class="normal-logo">
 
-                        {{-- @if (Route::has('register'))
-                            <li class="nav-item">
-                                <a class="nav-link text-white" href="{{ route('register') }}">{{ __('Register') }}</a>
-                            </li>
-                        @endif --}}
-                        @else
-                        <li class="nav-item dropdown" style="background-color: {{$theme->primary_color}}; border-radius: 15px; margin-left:10px;">
-                            <a class="nav-link text-white dropdown-toggle" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                <i class="fa fa-user"></i>   {{ Auth::user()->name }}
-                            </a>
-                            <ul class="dropdown-menu" aria-labelledby="navbarDropdown">
-                                <li><a class="dropdown-item" href="{{url('/profile')}}"><i class="fa fa-user"></i> Profile</a></li>
-                                <li><a class="dropdown-item" href="{{url('/orders')}}"><i class="fa fa-list"></i> My Orders</a></li>
-                                <li><a class="dropdown-item" href="{{url('/wishlist')}}"><i class="fa fa-heart"></i> My Wishlist</a></li>
-                                <li><a class="dropdown-item" href="{{url('/cart')}}"><i class="fa fa-shopping-cart"></i> My Cart</a></li>
-                                <li>
-                                    <a class="dropdown-item" href="{{ url('/logout') }}">
-                                        <i class="fa fa-sign-out"></i>Logout
+                                    <img src="{{ asset('assets/logo/logo.png') }}" alt="logo" title="FLEXICORE" class="mobile-logo">
+
+                                    <img src="{{ asset('assets/logo/logo.png') }}" alt="logo" title="FLEXICORE" class="sticky-logo">
+
+									</a>
+								</div>
+							</div>
+						</div>
+
+						<div class="menu-wrapper hidden-xs">
+							<div class="ipad-menu-toggle">
+								<span></span>
+								<span></span>
+								<span></span>
+							</div>
+
+							<div class="ts-menu">
+                        <nav class="main-menu pc-menu ts-mega-menu-wrapper">
+                            <ul id="menu-menu-serif" class="menu">
+                                <li id="menu-item-10910" class="icon-furniture-seat-chair menu-item menu-item-type-custom menu-item-object-custom menu-item-10910 hide ts-megamenu ts-megamenu-columns-0 ts-megamenu-fullwidth parent">
+                                    <a href="{{ url('/home') }}"><span class="menu-label">HOME
+                                        </span></a>
+                                </li>
+                                <li id="menu-item-10911" class="icon-furniture-home-layout menu-item menu-item-type-custom menu-item-object-custom menu-item-10911 hide ts-megamenu ts-megamenu-columns-0 ts-megamenu-fullwidth parent">
+                                    <a href="{{ url('/about-us') }}"><span class="menu-label">ABOUT</span></a>
+                                </li>
+                                <li id="menu-item-10912" class="menu-item parent" style="position: relative;">
+                                    <a href="">
+                                        <span class="menu-label">CATEGORIES</span>
+                                        <span class="ts-menu-drop-icon"></span>
+                                        {{-- <span style="margin-top: -9%" class="ts-menu-drop-icon dropdown-arrow"></span> --}}
                                     </a>
-
+                                    <ul class="dropdown-menu simple-dropdown">
+                                        @foreach ($categories as $category)
+                                        <li class="dropdown-item">
+                                            <a href="{{ url('collection/'. $category->slug) }}">{{ $category->name }}</a>
+                                        </li>
+                                        @endforeach
+                                    </ul>
+                                </li>
+                                <li id="menu-item-10913" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10913 hide ts-megamenu ts-megamenu-columns-0 ts-megamenu-fullwidth parent">
+                                    <a href="{{ url('/contact-us') }}"><span class="menu-label">CONTACT-US</span></a>
+                                </li>
+                                <li id="menu-item-10913" class="menu-item menu-item-type-custom menu-item-object-custom menu-item-10913 hide ts-megamenu ts-megamenu-columns-0 ts-megamenu-fullwidth parent">
+                                    <a href="{{ url('/blogs') }}"><span class="menu-label">BLOG</span></a>
                                 </li>
                             </ul>
-                        </li>
-                        @endguest
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </div>
+                        </nav>
+                            </div>
+						</div>
 
-    <!-- Main Navbar -->
-    <nav class="navbar navbar-expand-lg">
-        <div class="container-fluid">
-            {{-- <a class="navbar-brand d-block d-sm-block d-md-none d-lg-none" href="#">
-                {{$appSetting->website_name ?? 'MegaMart'}}
-            </a> --}}
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-            </button>
-            <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};" class="nav-link  px-3 py-2 nav-link-hover {{ Request::is('/') ? 'active' : '' }}" href="{{url('/')}}">Home</a>
-                    </li>
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};" class="nav-link  px-3 py-2 nav-link-hover {{ Request::is('collection') ? 'active' : '' }}" href="{{url('/collection')}}">All Categories</a>
-                    </li>
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};" class="nav-link  px-3 py-2 nav-link-hover {{ Request::is('new-arrivals') ? 'active' : '' }}" href="{{url('/new-arrivals')}}">New Arrivals</a>
-                    </li>
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};" class="nav-link  px-3 py-2 nav-link-hover {{ Request::is('featured-products') ? 'active' : '' }}" href="{{url('/featured-products')}}">Featured Products</a>
-                    </li>
-                        @php
-                            $categories = \App\Models\Category::all();
-                        @endphp
+						<div class="header-right">
+							<div class="ts-mobile-icon-toggle">
+								<span></span>
+								<span></span>
+								<span></span>
+							</div>
 
-                    @foreach($categories as $category)
-                        <li class="nav-item">
-                            <a style="color:{{$theme->text_color}};" class="nav-link px-3 py-2 nav-link-hover {{ Request::is('collection/' . $category->slug) ? 'active' : '' }}" href="{{ url('/collection/' . $category->slug) }}">
-                                {{ $category->name }}
-                            </a>
-                        </li>
-                    @endforeach
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};"  class="nav-link px-3 py-2 nav-link-hover {{ Request::is('blogs') ? 'active' : '' }}" href="{{url('blogs')}}">Blogs</a>
-                    </li>
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};"  class="nav-link px-3 py-2 nav-link-hover {{ Request::is('about-us') ? 'active' : '' }}" href="{{url('about-us')}}">About Us</a>
-                    </li>
-                    <li class="nav-item">
-                        <a style="color:{{$theme->text_color}};" class="nav-link px-3 py-2 nav-link-hover {{ Request::is('contact-us') ? 'active' : '' }}" href="{{url('contact-us')}}">Contact Us</a>
-                    </li>
-                </ul>
-            </div>
-        </div>
-    </nav>
+							{{-- <div class="search-button search-icon">
+								<span class="icon"></span>
+							</div> --}}
 
-    @php
-    // Fetch active coupons from the database where the coupon is still valid
-    $coupons = \App\Models\Coupon::where('is_active', true)
-        ->where('valid_until', '>', \Carbon\Carbon::now())
-        ->get();
-    @endphp
-    @if($coupons->isNotEmpty())
-    <div class="mt-2">
-        <marquee direction="left" style="color: {{$theme->text_color}}; background-color: {{$theme->primary_color}}; padding: 5px; font-weight: bold;">
-            @foreach($coupons as $coupon)
-                <span>
-                    <strong>{{ $coupon->code }}</strong> |
-                    <span>{{ $coupon->discount_percentage }}% Off</span> |
-                    <span>Upto ₹{{ $coupon->upto_price }}</span> |
-                    <span>Valid Until: {{ $coupon->valid_until->format('d M Y') }}</span>
-                    &nbsp;&nbsp;|&nbsp;&nbsp;
-                </span>
-            @endforeach
-        </marquee>
-    </div>
-    @endif
+							{{-- <div class="my-account-wrapper hidden-xs">
+                        <div class="ts-tiny-account-wrapper">
+                            <div class="account-control">
+                                <a class="login" href="{{ url('/profile') }}"></a>
 
-</div>
+                                <div class="account-dropdown-form dropdown-container">
+                                    <div class="form-content">
+                                        <form name="ts-login-form" id="ts-login-form" action="" method="post">
+
+                                            <p class="login-email">
+                                                <label for="user_email">E-mail address</label>
+                                                <input type="text" name="email" id="user_login" autocomplete="username" class="input" value="" size="20" style="border-radius: 0%;">
+                                            </p>
+                                            <p class="login-password">
+                                                <label for="user_pass">Password</label>
+                                                <input type="password" name="password" id="user_pass" autocomplete="current-password" spellcheck="false" class="input" value="" size="20" style="border-radius: 0%;">
+                                            </p>
+                                            <p class="login-forget-password"><a class="forget-password"
+                                                href="#">
+                                                    forget the password</a></p>
+                                            <p class="login-remember"><label><input name="rememberme" type="checkbox" id="rememberme" value="forever">
+                                                    Remember Me</label></p>
+                                            <p class="login-submit">
+                                                <input type="submit" name="wp-submit" id="wp-submit" class="button button-primary" value="Log In" style="border-radius: 0%;">
+                                                <input type="hidden" name="redirect_to"
+                                                value="#">
+
+                                            </p>
+                                        </form>
+                                        <div class="create-account-wrapper">
+                                            <span>Not Register Than Register..?</span>
+                                            <a class="create-account" href="{{ url('/register') }}">Register</a>
+                                        </div>
+                                        <div>
+                                            <a class="dropdown-item" href="{{ url('/logout') }}">
+                                                <i class="fa fa-sign-out"></i>Logout
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                            </div> --}}
+						</div>
+					</div>
+				</div>
+			</div>
+</header>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
 <script>
-    $(document).ready(function () {
-    $('#search-input').on('input', function () {
-        let query = $(this).val();
+    $(document).ready(function() {
+        $('#search-input').on('input', function() {
+            let query = $(this).val();
 
-        if (query.length > 2) {
-            $.ajax({
-                url: "{{ url('search/suggestions') }}",
-                type: "GET",
-                data: { query: query },
-                success: function (data) {
-                    $('#suggestions-list').empty().show();
+            if (query.length > 2) {
+                $.ajax({
+                    url: "{{ url('search/suggestions') }}"
+, type: "GET"
+, data: {
+query: query
+}
+, success: function(data) {
+$('#suggestions-list').empty().show();
 
-                    // Loop through and show products
-                    if (data.products.length) {
-                        data.products.forEach(function (product) {
-                            $('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="'+ product.name +'">' + product.name + '</li>');
-                        });
-                    }
+// Loop through and show products
+if (data.products.length) {
+data.products.forEach(function(product) {
+$('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="' + product.name + '">' + product.name + '</li>');
+});
+}
 
-                    // Loop through and show categories
-                    if (data.categories.length) {
-                        data.categories.forEach(function (category) {
-                            $('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="'+ category.name +'">' + category.name + '</li>');
-                        });
-                    }
+// Loop through and show categories
+if (data.categories.length) {
+data.categories.forEach(function(category) {
+$('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="' + category.name + '">' + category.name + '</li>');
+});
+}
 
-                    // Loop through and show brands
-                    if (data.brands.length) {
-                        data.brands.forEach(function (brand) {
-                            $('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="'+ brand.name +'">' + brand.name + '</li>');
-                        });
-                    }
+// Loop through and show brands
+if (data.brands.length) {
+data.brands.forEach(function(brand) {
+$('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="' + brand.name + '">' + brand.name + '</li>');
+});
+}
 
-                    // Loop through and show subcategories
-                    if (data.subcategories.length) {
-                        data.subcategories.forEach(function (subcategory) {
-                            $('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="'+ subcategory.name +'">' + subcategory.name + '</li>');
-                        });
-                    }
-                }
-            });
-        } else {
-            $('#suggestions-list').empty().hide();
-        }
-    });
+// Loop through and show subcategories
+if (data.subcategories.length) {
+data.subcategories.forEach(function(subcategory) {
+$('#suggestions-list').append('<li class="list-group-item suggestion-item" data-query="' + subcategory.name + '">' + subcategory.name + '</li>');
+});
+}
+}
+});
+} else {
+$('#suggestions-list').empty().hide();
+}
+});
 
-    // Hide the suggestions when the user clicks outside
-    $(document).on('click', function(e) {
-        if (!$(e.target).closest('#suggestions-list').length && !$(e.target).closest('#search-input').length) {
-            $('#suggestions-list').empty().hide();
-        }
-    });
+// Hide the suggestions when the user clicks outside
+$(document).on('click', function(e) {
+if (!$(e.target).closest('#suggestions-list').length && !$(e.target).closest('#search-input').length) {
+$('#suggestions-list').empty().hide();
+}
+});
 
-    // Redirect to search results page when a suggestion is clicked
-    $(document).on('click', '.suggestion-item', function() {
-        let query = $(this).data('query');
-        window.location.href = "{{ url('search') }}?search=" + encodeURIComponent(query);
-    });
+// Redirect to search results page when a suggestion is clicked
+$(document).on('click', '.suggestion-item', function() {
+let query = $(this).data('query');
+window.location.href = "{{ url('search') }}?search=" + encodeURIComponent(query);
+});
 });
 
 </script>
-<!-- Custom CSS for Hover and Active Effects -->

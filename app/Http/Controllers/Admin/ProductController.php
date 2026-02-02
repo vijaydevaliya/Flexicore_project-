@@ -22,7 +22,7 @@ class ProductController extends Controller
         $products = Product::all();
         return view("admin.products.index",compact('products'));
     }
-    
+
     public function create(){
         $categories = Category::all();
         $colors = Color::where('status','0')->get();
@@ -49,15 +49,15 @@ class ProductController extends Controller
         $category = Category::findOrFail($validatedData['category_id']);
         $product = $category->products()->create([
             'category_id' =>$validatedData['category_id'],
-            'subcategory_id' =>$validatedData['subcategory_id'],
+            // 'subcategory_id' =>$validatedData['subcategory_id'],
             'name' =>$validatedData['name'],
             'slug' => Str::slug($validatedData['slug']),
-            'brand' =>$validatedData['brand'],
+            // 'brand' =>$validatedData['brand'],
             'small_description' =>$validatedData['small_description'],
             'description' =>$validatedData['description'],
-            'original_price' =>$validatedData['original_price'],
-            'selling_price' =>$validatedData['selling_price'],
-            'quantity' =>$validatedData['quantity'],
+            // 'original_price' =>$validatedData['original_price'],
+            // 'selling_price' =>$validatedData['selling_price'],
+            // 'quantity' =>$validatedData['quantity'],
             'trending' =>$request->trending == true ? '1' : '0',
             'featured' =>$request->featured == true ? '1' : '0',
             'status' =>$request->status == true ? '1' : '0',
@@ -137,15 +137,15 @@ class ProductController extends Controller
         {
             $product->update([
             'category_id' =>$validatedData['category_id'],
-            'subcategory_id' =>$validatedData['subcategory_id'],
+            // 'subcategory_id' =>$validatedData['subcategory_id'],
             'name' =>$validatedData['name'],
             'slug' => Str::slug($validatedData['slug']),
-            'brand' =>$validatedData['brand'],
+            // 'brand' =>$validatedData['brand'],
             'small_description' =>$validatedData['small_description'],
             'description' =>$validatedData['description'],
-            'original_price' =>$validatedData['original_price'],
-            'selling_price' =>$validatedData['selling_price'],
-            'quantity' =>$validatedData['quantity'],
+            // 'original_price' =>$validatedData['original_price'],
+            // 'selling_price' =>$validatedData['selling_price'],
+            // 'quantity' =>$validatedData['quantity'],
             'trending' =>$request->trending == true ? '1' : '0',
             'featured' =>$request->featured == true ? '1' : '0',
             'status' =>$request->status == true ? '1' : '0',

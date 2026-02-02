@@ -1,0 +1,131 @@
+/*--------------------------------------------------------------
+# Inquiry Page (Same as Contact Page)
+--------------------------------------------------------------*/
+
+.inquiry-page {
+    position: relative;
+    display: block;
+    padding: 120px 0;
+    z-index: 1;
+}
+
+.inquiry-page__inner {
+    position: relative;
+    display: block;
+    background-color: #0e110d;
+    padding: 107px 0 75px;
+    border-radius: 10px;
+}
+
+/* LEFT IMAGE */
+.inquiry-page__left {
+    position: relative;
+    display: block;
+    margin-left: 39px;
+    margin-right: 12px;
+}
+
+.inquiry-page__information {
+    position: relative;
+    display: block;
+    background-color: var(--tecture-black);
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    height: 100%;
+}
+
+/* RIGHT FORM */
+.inquiry-page__right {
+    margin-left: 20px;
+    margin-right: 35px;
+    margin-top: -14px;
+}
+
+.inquiry-page__contact-title {
+    position: relative;
+    display: inline-block;
+    font-size: 48px;
+    line-height: 58px;
+    font-weight: 600;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+.inquiry-page__contact-title::before {
+    content: "";
+    position: absolute;
+    bottom: -21px;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background-color: var(--tecture-white);
+    opacity: 0.10;
+}
+
+/* FORM */
+.inquiry-page__form {
+    position: relative;
+    display: block;
+    margin-top: 50px;
+}
+
+.inquiry-page__input-box {
+    position: relative;
+    display: block;
+    margin-bottom: 30px;
+}
+
+/* INPUTS */
+.inquiry-page__input-box input[type="text"],
+.inquiry-page__input-box input[type="email"],
+.inquiry-page__input-box input[type="tel"],
+.inquiry-page__input-box select {
+    height: 58px;
+    width: 100%;
+    background-color: #080a07;
+    border: none;
+    padding-left: 25px;
+    padding-right: 45px;
+    outline: none;
+    font-size: 16px;
+    color: rgba(var(--tecture-white-rgb), .30);
+    display: block;
+    font-weight: 400;
+    border-radius: 5px;
+    appearance: none;
+    cursor: pointer;
+}
+
+/* SELECT OPTIONS */
+.inquiry-page__input-box select option {
+    background-color: #080a07;
+    color: #ffffff;
+}
+
+/* DROPDOWN ARROW */
+.inquiry-page__input-box::after {
+    content: "▾";
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(var(--tecture-white-rgb), .30);
+    pointer-events: none;
+    font-size: 14px;
+}
+
+/* BUTTON */
+.inquiry-page__btn-box {
+    position: relative;
+    display: block;
+    margin-top: 20px;
+}
+
+.inquiry-page__btn-box .contact-page__btn {
+    border: none;
+}
+
+/*--------------------------------------------------------------
+# End Inquiry Page
+--------------------------------------------------------------*/

@@ -14,6 +14,7 @@ class LoginController extends Controller
     public function index()
     {
         return view('myauth.login');
+
     }
 
     public function login(Request $request)
@@ -32,9 +33,7 @@ class LoginController extends Controller
 
         if ($user && Hash::check($request->password, $user->password)) {
 
-            if (!$user->email_verified_at) {
-                return redirect()->back()->with('error', 'Please verify your email before logging in.');
-            }
+            // Removed email verification check
 
             Auth::login($user);
 

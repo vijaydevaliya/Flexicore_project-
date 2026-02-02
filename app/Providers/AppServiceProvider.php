@@ -6,6 +6,7 @@ use Illuminate\Support\ServiceProvider;
 use Illuminate\Pagination\Paginator;
 use App\Models\Setting;
 use App\Models\ThemeSetting;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
 
 class AppServiceProvider extends ServiceProvider
@@ -28,6 +29,12 @@ class AppServiceProvider extends ServiceProvider
         $theme = ThemeSetting::first();
         View::share('appSetting',$websiteSetting);
         View::share('theme',$theme);
+        Schema::defaultStringLength(191);
+
+
+
+
+       
 
     }
 }

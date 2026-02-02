@@ -14,8 +14,10 @@ class AboutPageSection extends Model
     protected $fillable = [
         'title',
         'content',
-        'image',
+        'images',
         'style',
+
+
     ];
 
 }

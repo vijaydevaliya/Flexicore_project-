@@ -20,10 +20,10 @@ class AdminMiddleware
         if (Auth::check() && Auth::user()->role_as == '1') {
             return $next($request);
         }
-        
+
 
         // Redirect non-admin users
-        return redirect('/home')->with('status', 'Access denied. Admins only.');
+        return redirect('/login')->with('status', 'Access denied. Admins only.');
 
     }
 }
